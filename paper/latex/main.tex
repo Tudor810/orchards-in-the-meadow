@@ -1,0 +1,55 @@
+% !TeX program = xelatex
+% Official MDPI class configured for Applied Sciences.
+% Overleaf: choose main.tex and XeLaTeX. pdfLaTeX is also supported.
+\RequirePackage{iftex}
+\ifPDFTeX
+  \documentclass[applsci,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\else
+  \documentclass[applsci,article,submit,moreauthors]{Definitions/mdpi}
+\fi
+% The class is unmodified. Use a vector PDF copy of its logo for portability.
+\makeatletter
+\patchcmd{\@maketitle}{Definitions/logo-mdpi.eps}{Definitions/logo-mdpi.pdf}{}{\ClassError{main}{MDPI logo compatibility patch failed}{}}
+\makeatother
+\firstpage{1}
+\makeatletter\setcounter{page}{\@firstpage}\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+
+\Title{Orchards in the Meadow: Seasonal Evidence and a Two-Stage Orchard Verifier for Rare-Class Crop Mapping from Sentinel-2 Time Series}
+\TitleCitation{Orchards in the Meadow}
+\Author{Tudor Bodea, Victor Bacu and Teodor Stefanut}
+\AuthorNames{Tudor Bodea, Victor Bacu and Teodor Stefanut}
+\AuthorCitation{Bodea, T.; Bacu, V.; Stefanut, T.}
+% TODO: replace both fields below with the authors' actual information.
+\address[1]{Affiliations and e-mails to be supplied by the authors.}
+\corres{Correspondence: e-mail to be supplied by the authors.}
+
+% The original abstract is preserved; it contains 244 words.
+\abstract{Crop-type classifiers trained on Sentinel-2 time series reach about 80\% overall accuracy on the BreizhCrops benchmark, yet they miss most parcels of rare classes. Orchards make up 0.45\% of the test region and are confused almost exclusively with meadows; a pretrained MSResNet finds 15.7\% of them. We fuse three kinds of evidence in a gradient-boosted meta-classifier: phenology features computed from cloud-free dates, an MSResNet trained on atmospherically corrected (L2A) series, and the outputs of pretrained networks. A second-stage verifier then re-scores the meta-classifier's orchard candidates using seasonal, geometric and neighborhood evidence. On the held-out region the meta-classifier reaches 82.67\% accuracy at 48.7\% orchard recall, or 77.8\% orchard recall at 80.78\% accuracy; the verifier raises orchard average precision (AP) from 34.9 to 39.1 and reaches 45.5\% orchard precision at 82.90\% accuracy. Controlled ablations show that the gain comes from the seasonal evidence and from the L2A input itself: an identical network trained on L1C data adds almost nothing, a four-tier mixture of experts adds at most 0.8 points of AP, and an end-to-end network trained with an orchard-weighted loss stays 7.5--10 points of orchard AP behind. In a rotation over all four BreizhCrops regions, with its checks fixed before it was run, the phenology and L2A-network gains hold in every region, while the verifier helps in three of the four. Two controls show that stacking leakage does not inflate the results, although the verifier gains less (1.1--3.0 points of AP) when the stack is built from out-of-fold networks. All results are out of sample, with spatially cross-fitted operating points and three seeds.}
+\keyword{crop-type mapping; Sentinel-2; satellite image time series; rare classes; stacking; gradient boosting; BreizhCrops}
+% Optional Applied Sciences field; enable after author approval if desired.
+% \featuredapplication{Parcel-level screening of rare orchard classes from Sentinel-2 time series to prioritize agricultural map verification.}
+
+\begin{document}
+\input{manuscript}
+
+\funding{To be completed by the author.}
+\dataavailability{BreizhCrops is publicly available \cite{russwurm2020breizh}. The code for every experiment and the logs behind every number in this paper are available on \href{https://github.com/Tudor810/orchards-in-the-meadow}{GitHub}. Supplementary Tables~S1--S14 and Section S1 accompany the paper.}
+\conflictsofinterest{To be completed by the author.}
+% TODO: add \authorcontributions{...}, ethics statements, and acknowledgments
+% where applicable, using verified information only.
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\input{references}
+\end{adjustwidth}
+\end{document}

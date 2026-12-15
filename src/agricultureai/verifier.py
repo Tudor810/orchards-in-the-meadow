@@ -7,7 +7,7 @@ means, parcel geometry and the neighbouring parcels' predictions. A candidate's 
 probability, so candidates rank above every non-candidate, whose score stays the meta orchard probability.
 
 Used by ``scripts/meta/orchard_verifier.py`` (frh04), ``scripts/rotation/`` (region rotation),
-``scripts/meta/compute_model_metrics.py`` and ``paper/figure2.py``.
+``scripts/meta/compute_model_metrics.py`` and ``paper/figure3.py``.
 """
 
 from __future__ import annotations
