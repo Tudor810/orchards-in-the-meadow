@@ -367,8 +367,8 @@ does not recover at once is kept). That leaves 32–40% of dates per region (med
 per parcel); a parcel with no clear date keeps all of them. `build_series_store.py` packs
 the series and flags; `train_series_classifier.py` trains the same 9-class MSResNet on all
 dates or on clear dates only (identical seed, schedule and 10 epochs; frh04 is never used to
-pick an epoch; BatchNorm statistics are recomputed after the last epoch, without which
-eval-mode accuracy lagged by ~20 points), and exports logits averaged over 8 resampled views.
+pick an epoch; BatchNorm statistics are recomputed after the last epoch, which changes the frh04
+accuracy of the final networks by about 0.1 points), and exports logits averaged over 8 resampled views.
 
 Clear dates minus all dates, per network seed (42 / 1 / 2), paired block bootstrap:
 

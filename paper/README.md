@@ -2,7 +2,7 @@
 
 `Orchards_in_the_Meadow.docx` is the paper (single column; about 7 pages once set in a two-column
 LaTeX template). It is edited directly in Word.
-`Supplementary_Material.docx` (and `.pdf`) holds Supplementary Tables S1–S14 and Section S1.
+`Supplementary_Material.docx` (and `.pdf`) holds Supplementary Tables S1–S15 and Section S1.
 
 The figures are generated from the experiment outputs in `artifacts/` (run from the repository root):
 
