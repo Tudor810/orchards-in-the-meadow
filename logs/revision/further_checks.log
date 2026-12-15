@@ -1,0 +1,51 @@
+scores ready (48s)
+
+=== 1. Verifier against the blend
+seed 42: AP verifier 39.33, blend 35.28: +4.05 [+2.40,+5.84] | blend - XGB +0.24 [-0.36,+0.82]
+    xgb    P at 30/36/50/60/75% R:  44.15  35.99  19.21  14.67   8.27
+    blend  P at 30/36/50/60/75% R:  44.50  36.85  20.49  13.96   8.91
+    ver    P at 30/36/50/60/75% R:  53.38  45.23  29.74  18.42   9.46
+seed 1: AP verifier 38.93, blend 35.36: +3.57 [+2.04,+5.15] | blend - XGB +0.27 [-0.28,+0.79]
+    xgb    P at 30/36/50/60/75% R:  44.86  36.38  20.80  13.98   8.40
+    blend  P at 30/36/50/60/75% R:  43.23  36.25  20.31  13.78   8.71
+    ver    P at 30/36/50/60/75% R:  51.88  45.85  27.79  18.25   9.30
+seed 2: AP verifier 39.02, blend 35.28: +3.74 [+2.08,+5.52] | blend - XGB +0.60 [-0.03,+1.23]
+    xgb    P at 30/36/50/60/75% R:  45.48  35.73  20.34  13.87   8.25
+    blend  P at 30/36/50/60/75% R:  43.80  36.99  21.10  14.60   8.78
+    ver    P at 30/36/50/60/75% R:  55.89  47.84  26.62  19.66   9.18
+
+=== 2. Distance to the nearest training parcel (centroids)
+test parcels within 1 / 5 / 10 / 20 km: 3.7% / 20.3% / 40.1% / 67.0%; median 13.3 km
+>=  0 km seed 42: 122,708 parcels, 552 orchards (0.45%) | accuracy-first acc 82.65 P 21.4 R 48.6 | AP blend 35.28 XGB 35.04 verifier 39.33 (+4.29 [+2.84,+5.96])
+>=  0 km seed  1: 122,708 parcels, 552 orchards (0.45%) | accuracy-first acc 82.68 P 21.8 R 48.2 | AP blend 35.36 XGB 35.10 verifier 38.93 (+3.83 [+2.32,+5.43])
+>=  0 km seed  2: 122,708 parcels, 552 orchards (0.45%) | accuracy-first acc 82.69 P 22.0 R 49.3 | AP blend 35.28 XGB 34.69 verifier 39.02 (+4.34 [+2.65,+6.11])
+>=  5 km seed 42:  97,787 parcels, 461 orchards (0.47%) | accuracy-first acc 82.46 P 21.4 R 46.9 | AP blend 35.45 XGB 35.31 verifier 39.85 (+4.53 [+2.93,+6.28])
+>=  5 km seed  1:  97,787 parcels, 461 orchards (0.47%) | accuracy-first acc 82.48 P 21.7 R 46.6 | AP blend 35.61 XGB 35.45 verifier 39.44 (+3.98 [+2.14,+5.87])
+>=  5 km seed  2:  97,787 parcels, 461 orchards (0.47%) | accuracy-first acc 82.49 P 22.1 R 47.9 | AP blend 35.47 XGB 34.96 verifier 39.69 (+4.73 [+2.68,+6.74])
+>= 10 km seed 42:  73,543 parcels, 337 orchards (0.46%) | accuracy-first acc 82.09 P 19.3 R 45.4 | AP blend 32.72 XGB 32.49 verifier 37.21 (+4.72 [+2.50,+6.97])
+>= 10 km seed  1:  73,543 parcels, 337 orchards (0.46%) | accuracy-first acc 82.15 P 19.6 R 45.7 | AP blend 32.84 XGB 32.68 verifier 36.96 (+4.28 [+2.03,+6.53])
+>= 10 km seed  2:  73,543 parcels, 337 orchards (0.46%) | accuracy-first acc 82.16 P 20.0 R 46.3 | AP blend 32.73 XGB 32.02 verifier 36.45 (+4.43 [+1.95,+6.78])
+>= 20 km seed 42:  40,515 parcels, 217 orchards (0.54%) | accuracy-first acc 80.84 P 22.0 R 45.6 | AP blend 35.04 XGB 34.97 verifier 38.57 (+3.60 [+1.46,+5.90])
+>= 20 km seed  1:  40,515 parcels, 217 orchards (0.54%) | accuracy-first acc 81.03 P 23.3 R 47.5 | AP blend 35.16 XGB 35.25 verifier 39.42 (+4.17 [+1.47,+6.79])
+>= 20 km seed  2:  40,515 parcels, 217 orchards (0.54%) | accuracy-first acc 81.00 P 23.4 R 47.0 | AP blend 35.03 XGB 34.00 verifier 38.24 (+4.24 [+1.73,+6.71])
+
+=== 3. Orchards without an L1C series (3), found per operating point
+seed 42: meta accuracy-first 0, meta orchard-first 2, meta acc>=81 2, verifier accuracy-first 0, verifier acc>=81 2
+seed 1: meta accuracy-first 0, meta orchard-first 2, meta acc>=81 2, verifier accuracy-first 0, verifier acc>=81 2
+seed 2: meta accuracy-first 0, meta orchard-first 2, meta acc>=81 2, verifier accuracy-first 0, verifier acc>=81 2
+
+=== 4. Labeled blocks needed for calibration (500 draws, scored on the remaining blocks)
+100 blocks, parcels per block median 1336, orchards per block median 4
+meta-classifier, orchard-first (294 decodes)
+   5 blocks (median  6,069 parcels,  26 orchards): accuracy 81.03 [77.94,82.78]  recall 75.2 [49.0,89.6]  precision 8.5 [4.5,21.8]  | accuracy >= 80.69: 55%  recall >= 35: 100%
+  10 blocks (median 12,028 parcels,  54 orchards): accuracy 80.90 [78.46,82.79]  recall 77.1 [50.8,88.0]  precision 8.0 [5.0,18.9]  | accuracy >= 80.69: 52%  recall >= 35: 100%
+  20 blocks (median 24,505 parcels, 110 orchards): accuracy 80.70 [78.78,82.41]  recall 77.9 [62.1,86.1]  precision 7.7 [5.5,13.5]  | accuracy >= 80.69: 50%  recall >= 35: 100%
+  40 blocks (median 49,278 parcels, 220 orchards): accuracy 80.79 [79.21,82.15]  recall 77.9 [69.6,83.9]  precision 7.8 [5.9,10.7]  | accuracy >= 80.69: 53%  recall >= 35: 100%
+  80 blocks (median 98,226 parcels, 442 orchards): accuracy 80.74 [78.92,82.63]  recall 77.4 [69.9,84.9]  precision 7.7 [5.7,10.2]  | accuracy >= 80.69: 52%  recall >= 35: 100%
+verifier threshold, accuracy-first
+   5 blocks (median  6,069 parcels,  26 orchards): accuracy 82.83 [82.47,83.01]  recall 40.1 [24.1,59.6]  precision 39.8 [20.1,63.4]  | accuracy >= 80.69: 100%  recall >= 35: 76%
+  10 blocks (median 12,028 parcels,  54 orchards): accuracy 82.86 [82.61,83.08]  recall 39.4 [27.1,53.7]  precision 41.8 [26.0,56.3]  | accuracy >= 80.69: 100%  recall >= 35: 71%
+  20 blocks (median 24,505 parcels, 110 orchards): accuracy 82.87 [82.52,83.19]  recall 37.4 [27.7,48.4]  precision 43.7 [33.7,53.7]  | accuracy >= 80.69: 100%  recall >= 35: 67%
+  40 blocks (median 49,278 parcels, 220 orchards): accuracy 82.89 [82.32,83.42]  recall 37.1 [29.0,47.5]  precision 44.3 [37.5,51.2]  | accuracy >= 80.69: 100%  recall >= 35: 67%
+  80 blocks (median 98,226 parcels, 442 orchards): accuracy 82.85 [81.48,84.26]  recall 36.5 [24.5,49.1]  precision 45.7 [33.3,57.1]  | accuracy >= 80.69: 100%  recall >= 35: 59%
+(248s)

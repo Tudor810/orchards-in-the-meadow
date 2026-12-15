@@ -1,0 +1,5 @@
+Device: cpu
+msresnet+transformer L1C frh01: 100%|##########| 178613/178613 [11:20<00:00, 262.61it/s]
+msresnet+transformer L1C frh02: 100%|##########| 140645/140645 [08:45<00:00, 267.74it/s]
+msresnet+transformer L1C frh03: 100%|##########| 166391/166391 [10:27<00:00, 265.34it/s]
+msresnet+transformer L1C frh04: 100%|##########| 122614/122614 [07:32<00:00, 271.21it/s]

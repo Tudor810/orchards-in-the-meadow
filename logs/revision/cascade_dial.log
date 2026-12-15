@@ -4,12 +4,14 @@ orchard AP: final meta (seed 1) 35.36 vs cascade 3.26: diff +32.11 [+26.53,+37.7
 orchard AP: final meta (seed 2) 35.28 vs cascade 3.26: diff +32.03 [+26.64,+37.46]
 
 dial A (49 bias decodes): highest in-sample accuracy 79.66 (t3=1 tau=0.05 b_o=0 b_m=0)
+  highest in-sample orchard F1 8.88 (t3=1 tau=0.05 b_o=0 b_m=0)
   accuracy_first  acc 78.28  orchard R 35.1 P 3.7 F1 6.7 (TP 194, FP 5083) | fold picks ['t3=1 tau=0.05 b_o=1 b_m=0.25', 't3=1 tau=0.05 b_o=1 b_m=0.5', 't3=1 tau=0.05 b_o=1.5 b_m=0.25']
   closest_stretch acc 77.09  orchard R 43.1 P 3.1 F1 5.7 (TP 238, FP 7526) | fold picks ['t3=1 tau=0.05 b_o=2.5 b_m=0.25', 't3=1 tau=0.05 b_o=3 b_m=0.25']
   orchard_first   acc 79.66  orchard R 21.2 P 5.6 F1 8.9 (TP 117, FP 1966) | fold picks ['t3=1 tau=0.05 b_o=0 b_m=0']
 
 dial B (441: biases x t3 x tau): highest in-sample accuracy 79.82 (t3=10 tau=0.05 b_o=0 b_m=0)
+  highest in-sample orchard F1 9.32 (t3=10 tau=0.01 b_o=0 b_m=0)
   accuracy_first  acc 78.39  orchard R 34.8 P 3.8 F1 6.8 (TP 192, FP 4919) | fold picks ['t3=10 tau=0.1 b_o=1 b_m=0.25', 't3=10 tau=0.1 b_o=1 b_m=0.5', 't3=10 tau=0.1 b_o=1.5 b_m=0.25']
   closest_stretch acc 74.10  orchard R 60.0 P 2.4 F1 4.6 (TP 331, FP 13385) | fold picks ['t3=10 tau=0.01 b_o=3 b_m=1.5', 't3=10 tau=0.01 b_o=3 b_m=2']
   orchard_first   acc 79.81  orchard R 19.9 P 6.1 F1 9.3 (TP 110, FP 1699) | fold picks ['t3=10 tau=0.01 b_o=0 b_m=0', 't3=10 tau=0.05 b_o=0 b_m=0', 't3=10 tau=0.1 b_o=0 b_m=0']
-(37s)
+(48s)

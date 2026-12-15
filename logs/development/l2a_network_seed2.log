@@ -1,0 +1,36 @@
+=== [23:24:27] clear seed=2 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+epoch 1/10 loss=0.4205 frh04 acc=78.10 orchard=3.80 wheat=95.51 (600s)
+epoch 2/10 loss=0.3835 frh04 acc=79.31 orchard=0.54 wheat=95.54 (495s)
+PAUSED after epoch 2 (time budget); rerun to continue.
+=== [23:42:52] clear seed=2 chunk done
+=== [23:43:09] clear seed=2 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 2
+epoch 3/10 loss=0.3734 frh04 acc=77.90 orchard=1.27 wheat=94.48 (411s)
+epoch 4/10 loss=0.3654 frh04 acc=77.03 orchard=10.51 wheat=88.76 (408s)
+epoch 5/10 loss=0.3593 frh04 acc=75.12 orchard=0.54 wheat=82.05 (412s)
+PAUSED after epoch 5 (time budget); rerun to continue.
+=== [00:03:49] clear seed=2 chunk done
+=== [00:03:56] clear seed=2 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 5
+epoch 6/10 loss=0.3531 frh04 acc=77.07 orchard=5.62 wheat=90.24 (407s)
+epoch 7/10 loss=0.3470 frh04 acc=80.84 orchard=14.31 wheat=97.18 (410s)
+epoch 8/10 loss=0.3413 frh04 acc=81.35 orchard=11.78 wheat=98.35 (410s)
+PAUSED after epoch 8 (time budget); rerun to continue.
+=== [00:24:33] clear seed=2 chunk done
+=== [00:24:40] clear seed=2 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 8
+epoch 9/10 loss=0.3364 frh04 acc=82.02 orchard=17.75 wheat=97.85 (411s)
+epoch 10/10 loss=0.3335 frh04 acc=81.93 orchard=19.20 wheat=97.58 (410s)
+after BatchNorm recalibration: frh04 acc=82.03 orchard=17.93 wheat=97.52
+TRAINING DONE
+=== [00:39:16] clear seed=2 chunk done
+=== [00:39:16] clear seed=2 chunk --export eval
+eval: {'acc': 82.33122534798058, 'orchard_recall': 18.115942028985508, 'wheat_recall': 97.75413016638251} TTA8 (241s) -> artifacts\checkpoints\msresnet_l2a_clear_seed2\logits_eval.npz
+=== [00:43:22] clear seed=2 chunk done
+=== [00:43:44] clear seed=2 chunk --export train
+train: {'acc': 84.8765184311449, 'orchard_recall': 32.25419664268585, 'wheat_recall': 98.74118554429265} TTA8 (959s) -> artifacts\checkpoints\msresnet_l2a_clear_seed2\logits_train.npz
+=== [00:59:49] clear seed=2 chunk done

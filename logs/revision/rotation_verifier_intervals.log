@@ -1,0 +1,85 @@
+features ready (109s)
+frh01 seed 42: 937 orchards; stored results reproduced (287s)
+  accuracy-first meta     accuracy 83.83 [83.11,84.56]  orchard_precision 42.49 [35.22,49.11]  orchard_recall 35.65 [29.58,41.30] | TP 334 FP 452
+  accuracy-first verifier accuracy 83.87 [83.16,84.60]  orchard_precision 51.70 [45.45,57.65]  orchard_recall 37.25 [30.38,43.15] | TP 349 FP 326
+  accuracy-first verifier - meta accuracy +0.05 [+0.02,+0.07]  orchard_precision +9.36 [+4.53,+14.24]  orchard_recall +1.49 [-1.45,+4.31]
+  acc>=81        meta     accuracy 81.03 [80.23,81.88]  orchard_precision 6.90 [5.55,8.36]  orchard_recall 79.40 [74.38,84.03] | TP 744 FP 10035
+  acc>=81        verifier accuracy 81.01 [80.22,81.82]  orchard_precision 7.24 [5.94,8.57]  orchard_recall 82.92 [78.41,86.64] | TP 777 FP 9948
+  acc>=81        verifier - meta accuracy -0.02 [-0.19,+0.14]  orchard_precision +0.33 [-0.04,+0.70]  orchard_recall +3.43 [+0.67,+6.35]
+frh01 seed 1: 937 orchards; stored results reproduced (444s)
+  accuracy-first meta     accuracy 83.89 [83.18,84.61]  orchard_precision 45.31 [37.93,51.91]  orchard_recall 36.07 [30.04,41.81] | TP 338 FP 408
+  accuracy-first verifier accuracy 83.89 [83.18,84.60]  orchard_precision 47.86 [41.55,54.84]  orchard_recall 36.93 [29.96,42.87] | TP 346 FP 377
+  accuracy-first verifier - meta accuracy +0.00 [-0.03,+0.03]  orchard_precision +2.85 [-3.15,+9.18]  orchard_recall +0.77 [-2.84,+4.11]
+  acc>=81        meta     accuracy 81.02 [80.22,81.86]  orchard_precision 6.78 [5.44,8.23]  orchard_recall 78.55 [73.52,83.02] | TP 736 FP 10124
+  acc>=81        verifier accuracy 81.03 [80.22,81.85]  orchard_precision 7.22 [5.91,8.56]  orchard_recall 82.82 [77.82,86.84] | TP 776 FP 9978
+  acc>=81        verifier - meta accuracy +0.01 [-0.18,+0.19]  orchard_precision +0.43 [+0.06,+0.78]  orchard_recall +4.17 [+1.67,+6.78]
+frh01 seed 2: 937 orchards; stored results reproduced (595s)
+  accuracy-first meta     accuracy 83.86 [83.14,84.57]  orchard_precision 43.60 [36.00,50.40]  orchard_recall 35.97 [29.68,42.08] | TP 337 FP 436
+  accuracy-first verifier accuracy 83.89 [83.18,84.61]  orchard_precision 51.64 [45.08,58.65]  orchard_recall 36.93 [29.49,43.36] | TP 346 FP 324
+  accuracy-first verifier - meta accuracy +0.03 [+0.00,+0.06]  orchard_precision +8.29 [+1.97,+14.89]  orchard_recall +0.87 [-2.39,+4.14]
+  acc>=81        meta     accuracy 81.03 [80.24,81.86]  orchard_precision 6.87 [5.54,8.31]  orchard_recall 79.19 [74.39,83.69] | TP 742 FP 10060
+  acc>=81        verifier accuracy 81.04 [80.24,81.86]  orchard_precision 7.21 [5.93,8.53]  orchard_recall 82.60 [77.95,86.47] | TP 774 FP 9955
+  acc>=81        verifier - meta accuracy +0.01 [-0.18,+0.19]  orchard_precision +0.34 [-0.04,+0.68]  orchard_recall +3.33 [+0.99,+5.66]
+frh02 seed 42: 348 orchards; stored results reproduced (711s)
+  accuracy-first meta     accuracy 83.00 [82.33,83.57]  orchard_precision 20.03 [14.08,26.70]  orchard_recall 35.92 [28.95,43.28] | TP 125 FP 499
+  accuracy-first verifier accuracy 83.08 [82.42,83.66]  orchard_precision 32.18 [23.33,41.73]  orchard_recall 37.36 [28.75,46.19] | TP 130 FP 274
+  accuracy-first verifier - meta accuracy +0.08 [+0.05,+0.11]  orchard_precision +12.12 [+7.70,+17.17]  orchard_recall +1.45 [-4.12,+7.17]
+  acc>=81        meta     accuracy 81.05 [80.30,81.73]  orchard_precision 4.46 [3.25,5.85]  orchard_recall 68.68 [60.94,76.11] | TP 239 FP 5121
+  acc>=81        verifier accuracy 81.10 [80.34,81.80]  orchard_precision 4.80 [3.54,6.37]  orchard_recall 70.69 [62.81,78.40] | TP 246 FP 4877
+  acc>=81        verifier - meta accuracy +0.05 [-0.05,+0.15]  orchard_precision +0.35 [+0.05,+0.70]  orchard_recall +2.01 [-1.21,+5.44]
+frh02 seed 1: 348 orchards; stored results reproduced (776s)
+  accuracy-first meta     accuracy 83.05 [82.42,83.63]  orchard_precision 21.86 [15.53,28.82]  orchard_recall 36.49 [29.82,43.47] | TP 127 FP 454
+  accuracy-first verifier accuracy 83.12 [82.48,83.71]  orchard_precision 30.51 [21.85,39.89]  orchard_recall 36.21 [28.09,44.80] | TP 126 FP 287
+  accuracy-first verifier - meta accuracy +0.07 [+0.04,+0.09]  orchard_precision +8.72 [+4.62,+13.25]  orchard_recall -0.26 [-4.73,+4.25]
+  acc>=81        meta     accuracy 81.03 [80.29,81.72]  orchard_precision 4.42 [3.25,5.80]  orchard_recall 70.69 [63.35,77.71] | TP 246 FP 5315
+  acc>=81        verifier accuracy 80.95 [80.17,81.69]  orchard_precision 4.46 [3.25,5.93]  orchard_recall 71.55 [64.18,79.01] | TP 249 FP 5332
+  acc>=81        verifier - meta accuracy -0.08 [-0.20,+0.05]  orchard_precision +0.05 [-0.23,+0.34]  orchard_recall +0.89 [-2.09,+3.81]
+frh02 seed 2: 348 orchards; stored results reproduced (856s)
+  accuracy-first meta     accuracy 83.01 [82.37,83.57]  orchard_precision 19.22 [13.42,25.72]  orchard_recall 35.34 [28.34,42.66] | TP 123 FP 517
+  accuracy-first verifier accuracy 83.10 [82.46,83.66]  orchard_precision 31.82 [22.17,41.60]  orchard_recall 36.21 [27.59,44.61] | TP 126 FP 270
+  accuracy-first verifier - meta accuracy +0.09 [+0.07,+0.12]  orchard_precision +12.64 [+7.63,+17.95]  orchard_recall +0.85 [-3.71,+5.73]
+  acc>=81        meta     accuracy 81.04 [80.32,81.71]  orchard_precision 4.47 [3.29,5.83]  orchard_recall 69.83 [62.40,76.81] | TP 243 FP 5196
+  acc>=81        verifier accuracy 80.99 [80.21,81.71]  orchard_precision 4.50 [3.25,6.02]  orchard_recall 70.69 [63.12,78.16] | TP 246 FP 5226
+  acc>=81        verifier - meta accuracy -0.05 [-0.19,+0.09]  orchard_precision +0.04 [-0.24,+0.38]  orchard_recall +0.88 [-2.05,+3.81]
+frh03 seed 42: 1217 orchards; stored results reproduced (956s)
+  accuracy-first meta     accuracy 80.78 [79.95,81.52]  orchard_precision 51.41 [45.01,57.45]  orchard_recall 36.07 [32.24,39.65] | TP 439 FP 415
+  accuracy-first verifier accuracy 80.76 [79.93,81.51]  orchard_precision 46.62 [37.26,57.53]  orchard_recall 36.24 [31.26,40.74] | TP 441 FP 505
+  accuracy-first verifier - meta accuracy -0.02 [-0.07,+0.02]  orchard_precision -4.38 [-11.98,+4.09]  orchard_recall +0.09 [-3.11,+3.48]
+  acc>=81        meta     accuracy 80.78 [79.95,81.53]  orchard_precision 55.61 [46.82,64.32]  orchard_recall 28.92 [24.78,33.15] | TP 352 FP 281
+  acc>=81        verifier accuracy 80.76 [79.94,81.52]  orchard_precision 51.13 [36.99,66.40]  orchard_recall 29.83 [25.29,34.30] | TP 363 FP 347
+  acc>=81        verifier - meta accuracy -0.01 [-0.07,+0.04]  orchard_precision -3.48 [-16.32,+9.55]  orchard_recall +0.85 [-2.16,+3.96]
+frh03 seed 1: 1217 orchards; stored results reproduced (1107s)
+  accuracy-first meta     accuracy 80.87 [80.03,81.63]  orchard_precision 52.74 [46.36,58.89]  orchard_recall 36.32 [32.59,39.91] | TP 442 FP 396
+  accuracy-first verifier accuracy 80.84 [80.00,81.61]  orchard_precision 46.72 [38.13,56.13]  orchard_recall 36.32 [31.62,40.51] | TP 442 FP 504
+  accuracy-first verifier - meta accuracy -0.02 [-0.07,+0.01]  orchard_precision -5.72 [-12.30,+1.71]  orchard_recall -0.08 [-2.92,+2.72]
+  acc>=81        meta     accuracy 80.85 [80.01,81.60]  orchard_precision 54.50 [44.37,64.92]  orchard_recall 27.86 [23.35,32.51] | TP 339 FP 283
+  acc>=81        verifier accuracy 80.83 [79.98,81.60]  orchard_precision 47.70 [32.26,66.50]  orchard_recall 28.10 [23.16,33.23] | TP 342 FP 375
+  acc>=81        verifier - meta accuracy -0.02 [-0.10,+0.03]  orchard_precision -5.40 [-18.59,+7.42]  orchard_recall +0.20 [-2.24,+2.95]
+frh03 seed 2: 1217 orchards; stored results reproduced (1250s)
+  accuracy-first meta     accuracy 80.91 [80.09,81.65]  orchard_precision 52.34 [46.18,58.41]  orchard_recall 35.91 [32.01,39.69] | TP 437 FP 398
+  accuracy-first verifier accuracy 80.89 [80.07,81.64]  orchard_precision 48.52 [40.02,57.54]  orchard_recall 36.48 [31.62,40.99] | TP 444 FP 471
+  accuracy-first verifier - meta accuracy -0.01 [-0.05,+0.02]  orchard_precision -3.58 [-9.75,+2.86]  orchard_recall +0.49 [-2.24,+3.10]
+  acc>=81        meta     accuracy 80.87 [80.06,81.61]  orchard_precision 46.29 [38.04,54.96]  orchard_recall 31.22 [27.12,35.62] | TP 380 FP 441
+  acc>=81        verifier accuracy 80.84 [80.01,81.59]  orchard_precision 40.86 [29.30,54.97]  orchard_recall 34.51 [29.96,39.33] | TP 420 FP 608
+  acc>=81        verifier - meta accuracy -0.03 [-0.13,+0.03]  orchard_precision -4.65 [-13.70,+4.35]  orchard_recall +3.22 [+0.59,+5.89]
+frh04 seed 42: 552 orchards; stored results reproduced (1358s)
+  accuracy-first meta     accuracy 82.63 [81.77,83.45]  orchard_precision 28.59 [23.57,33.94]  orchard_recall 36.05 [30.87,41.21] | TP 199 FP 497
+  accuracy-first verifier accuracy 82.72 [81.87,83.54]  orchard_precision 41.58 [34.05,49.46]  orchard_recall 36.23 [30.35,42.10] | TP 200 FP 281
+  accuracy-first verifier - meta accuracy +0.09 [+0.07,+0.12]  orchard_precision +13.07 [+9.75,+16.75]  orchard_recall +0.20 [-2.91,+3.50]
+  acc>=81        meta     accuracy 81.03 [80.15,81.89]  orchard_precision 8.68 [7.45,10.03]  orchard_recall 73.73 [69.39,78.02] | TP 407 FP 4280
+  acc>=81        verifier accuracy 81.02 [80.13,81.90]  orchard_precision 8.97 [7.59,10.46]  orchard_recall 75.72 [71.40,79.76] | TP 418 FP 4242
+  acc>=81        verifier - meta accuracy -0.00 [-0.08,+0.07]  orchard_precision +0.29 [-0.12,+0.74]  orchard_recall +1.99 [-1.16,+5.35]
+frh04 seed 1: 552 orchards; stored results reproduced (1474s)
+  accuracy-first meta     accuracy 82.68 [81.81,83.51]  orchard_precision 27.66 [22.93,32.84]  orchard_recall 35.33 [30.44,40.11] | TP 195 FP 510
+  accuracy-first verifier accuracy 82.79 [81.92,83.63]  orchard_precision 40.45 [33.51,47.49]  orchard_recall 36.05 [30.22,41.85] | TP 199 FP 293
+  accuracy-first verifier - meta accuracy +0.11 [+0.08,+0.13]  orchard_precision +12.82 [+9.60,+16.25]  orchard_recall +0.73 [-2.49,+4.09]
+  acc>=81        meta     accuracy 81.01 [80.12,81.89]  orchard_precision 8.41 [7.19,9.76]  orchard_recall 73.01 [68.67,77.31] | TP 403 FP 4388
+  acc>=81        verifier accuracy 81.02 [80.13,81.90]  orchard_precision 8.58 [7.30,10.02]  orchard_recall 74.46 [70.00,78.46] | TP 411 FP 4382
+  acc>=81        verifier - meta accuracy +0.00 [-0.08,+0.07]  orchard_precision +0.17 [-0.19,+0.58]  orchard_recall +1.46 [-1.40,+4.40]
+frh04 seed 2: 552 orchards; stored results reproduced (1520s)
+  accuracy-first meta     accuracy 82.69 [81.82,83.52]  orchard_precision 28.88 [23.57,34.52]  orchard_recall 36.05 [30.83,41.38] | TP 199 FP 490
+  accuracy-first verifier accuracy 82.81 [81.93,83.63]  orchard_precision 42.98 [36.20,50.11]  orchard_recall 35.51 [29.96,40.65] | TP 196 FP 260
+  accuracy-first verifier - meta accuracy +0.11 [+0.09,+0.14]  orchard_precision +14.09 [+10.85,+17.47]  orchard_recall -0.53 [-3.78,+2.77]
+  acc>=81        meta     accuracy 81.04 [80.14,81.94]  orchard_precision 8.50 [7.26,9.87]  orchard_recall 72.64 [67.81,77.25] | TP 401 FP 4314
+  acc>=81        verifier accuracy 81.03 [80.12,81.91]  orchard_precision 8.76 [7.38,10.24]  orchard_recall 75.91 [71.70,79.63] | TP 419 FP 4366
+  acc>=81        verifier - meta accuracy -0.01 [-0.09,+0.07]  orchard_precision +0.26 [-0.15,+0.68]  orchard_recall +3.28 [+0.00,+6.84]

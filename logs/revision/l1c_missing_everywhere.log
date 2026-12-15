@@ -1,0 +1,16 @@
+19 L1C-network features: msresnet_0, msresnet_1, msresnet_2, msresnet_3, msresnet_4, msresnet_5, msresnet_6, msresnet_7, msresnet_8, transformer_0, transformer_1, transformer_2, transformer_3, transformer_4, transformer_5, transformer_6, transformer_7, transformer_8, transformer_9
+seed 42 (809s), largest difference to the stored probabilities 0.0e+00
+  as is    accuracy 82.65  orchard_recall 48.55  orchard_precision 21.37  orchards found 268
+  missing  accuracy 81.83  orchard_recall 23.55  orchard_precision 22.22  orchards found 130
+  missing - as is: accuracy -0.82 [-1.29,-0.45]  orchard_recall -25.01 [-30.00,-20.08]  orchard_precision +0.86 [-2.67,+4.18]  AP 35.28 -> 19.42 (-15.85 [-19.21,-12.41])
+seed 1 (793s), largest difference to the stored probabilities 0.0e+00
+  as is    accuracy 82.68  orchard_recall 48.19  orchard_precision 21.77  orchards found 266
+  missing  accuracy 82.01  orchard_recall 26.99  orchard_precision 26.56  orchards found 149
+  missing - as is: accuracy -0.68 [-1.10,-0.33]  orchard_recall -21.22 [-26.33,-15.90]  orchard_precision +4.77 [+1.18,+8.23]  AP 35.36 -> 21.44 (-13.92 [-17.29,-10.57])
+seed 2 (665s), largest difference to the stored probabilities 0.0e+00
+  as is    accuracy 82.69  orchard_recall 49.28  orchard_precision 22.02  orchards found 272
+  missing  accuracy 81.73  orchard_recall 26.99  orchard_precision 21.88  orchards found 149
+  missing - as is: accuracy -0.95 [-1.55,-0.47]  orchard_recall -22.35 [-27.24,-17.36]  orchard_precision -0.15 [-3.25,+2.91]  AP 35.28 -> 24.08 (-11.20 [-14.39,-8.16])
+fallback seed 42 accuracy 81.98  orchard_recall 51.81  orchard_precision 16.16  AP 31.57
+fallback seed 1 accuracy 81.99  orchard_recall 52.90  orchard_precision 15.71  AP 31.50
+fallback seed 2 accuracy 81.86  orchard_recall 55.98  orchard_precision 15.33  AP 31.18

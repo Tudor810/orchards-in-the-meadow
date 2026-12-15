@@ -85,6 +85,8 @@ for dname, routing in dials.items():
     # best achievable on frh04 itself (in-sample), for reference
     best = max(range(len(preds)), key=lambda i: classification_metrics(y, preds[i])["accuracy"])
     print(f"\ndial {dname}: highest in-sample accuracy {classification_metrics(y, preds[best])['accuracy']:.2f} ({cfgs[best]})")
+    f1 = [classification_metrics(y, p)["orchard_f1"] for p in preds]
+    print(f"  highest in-sample orchard F1 {max(f1):.2f} ({cfgs[int(np.argmax(f1))]})")
     for rule in ("accuracy_first", "closest_stretch", "orchard_first"):
         cf, chosen = cross_fit(preds, y, folds["folds"], SELECTION_RULES[rule])
         m = classification_metrics(y, cf)

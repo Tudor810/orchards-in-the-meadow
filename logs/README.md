@@ -60,7 +60,17 @@ rows printed here.
 | `rotation/run.log` | Driver log of the whole rotation, including verifier AP intervals (check 3) |
 | `rotation/diagnosis.log`, `verifier_diagnosis.json` | Post-hoc analysis of the verifier on frh03 |
 
-## First revision (Supplementary Tables S1–S14)
+## Development (`logs/development/`)
+
+Text copies of older console logs, without progress bars and local folder paths.
+
+| File | Backs |
+| --- | --- |
+| `l2a_network_seed{42,1,2}.log` | Training of the three L2A networks: accuracy before and after the BatchNorm statistics are recomputed (Section 3.3), training and eight-view times (Table S12) |
+| `pretrained_networks_pass.log` | Table S12: eight-view pass of the pretrained networks |
+| `cascade_sweep_june_{a,5k,10k}.log`, `cascade_eval_june.log` | Section S1: random search over the decoding parameters of the earlier, L1C cascade (June 2026) |
+
+## First revision (Supplementary Tables S1–S15)
 
 Post-hoc analyses in `logs/revision/`; the script of the same name is in `scripts/revision/` unless another one is
 given. A temporary folder path was removed from four `verifier_checks` logs; nothing else was edited. `M1` and `M3`
@@ -70,7 +80,7 @@ in the summary log are working titles.
 | --- | --- |
 | `clear_dates_by_class.log`, `clear_vs_cloud_free_dates.log`, `mask_decomposition.log` | Table S2: clear dates by class, what each step of the clear-date test removes, and changed thresholds |
 | `meta_operating_points.log`, `verifier_operating_points_seed{42,1,2}.log` | Tables S3 and S7: operating points with intervals and counts, candidate threshold, precision at fixed recall, selection floors |
-| `rotation_operating_points.log` | Table S4 |
+| `rotation_operating_points.log`, `rotation_verifier_intervals.log` | Table S4 |
 | `pooled_intervals.log` | Table S5: seed against spatial variability |
 | `training_region_thresholds_seed{42,1,2}.log`, `.json` | Table S6: operating points chosen on the training regions only |
 | `verifier_variants_seed{42,1,2}.log`, `.json` | Table S7: ways to combine the meta and verifier scores; candidate threshold |
@@ -84,6 +94,7 @@ in the summary log are working titles.
 | `size_control_{run,protocol,ap_ci,folds}.log` | Table S13 (a, b): meta-classifier trained on one fifth of the training regions |
 | `nested_stacking_{run,protocol,ap_ci}.log` | Table S13 (c, d): training features from out-of-fold networks |
 | `phenology_sensitivity_{run,protocol,ap_ci}.log`, `phenology_sensitivity_summary.json` | Table S14 (scored by `score_phenology_sensitivity.py`) |
+| `further_checks.log`, `l1c_missing_everywhere.log` | Table S15 (`parcel_centroids.py` first): the verifier against the blend, distance to the training regions, labels needed for calibration, L1C features missing for all parcels |
 | `cascade_dial.log` | Section S1: the cascade with the decision dial |
 
 Tables S10 and S11 come from `model_metrics_frh04.json`; the second part of Table S3 from `meta_protocol_e2e.log`.

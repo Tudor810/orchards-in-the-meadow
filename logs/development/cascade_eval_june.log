@@ -1,0 +1,84 @@
+python :
+<local path>
+UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because
+encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+At <local path> char:31
++ ... icultureAi; python scripts/evaluate_dmoe_pipeline.py --l1-weights art ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<local path> performance):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  self.transformerencoder = TransformerEncoder(encoder_layer, n_layers, encoder_norm)
+Device: cpu
+L1 generalist: model_type=transformer num_classes=4
+
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+
+src\agricultureai\models\breizhcrops_gltae.py:129: UserWarning: enable_nested_tensor is
+True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.global_encoder = nn.TransformerEncoder(
+LTAE pretrained weights unavailable; initializing LTAE from scratch.
+L2a cereal: LTAE num_classes=2 seq_len=45
+L2b anomaly gate: gltae num_classes=2 seq_len=45
+L2c meadow expert: msresnet num_classes=2
+L3 protonet: encoder=cnn hidden_dim=64 in_channels=13
+
+Locking L3 prototypes from ['frh01', 'frh02', 'frh03'] ...
+Loading region=frh01 level=L1C (Level-3 few-shot filter) ...
+Loading region=frh02 level=L1C (Level-3 few-shot filter) ...
+Loading region=frh03 level=L1C (Level-3 few-shot filter) ...
+[Warning] Reference pool requested 50 samples for class 3 (Nut Trees), but only 38 are available. Capping at 38.
+[Warning] Reference pool requested 50 samples for class 4 (Sunflowers), but only 17 are available. Capping at 17.
+Locked 5 prototypes of dim 64 (L3 local ids -> global raw ids [7, 8, 5, 6, 4]).
+Decode params: t1=1.0283 t2b=0.9829 t2c=1.2536 t3=6.9375 tau=0.0302 b_meadow=1.6596 b_tree=0.9847
+Loading validation region=frh04 level=L1C (all classes) ...
+
+================= DMOE Pipeline: Global Metrics =================
+Overall accuracy: 78.03% (95676/122614)
+Global Macro F1-Score: 55.13% (over 9 classes)
+
+Per-class metrics (global raw ids):
+  - 0 (barley            ): precision= 64.56%  recall= 91.79%  f1= 75.80%  support=5978
+  - 1 (wheat             ): precision= 96.35%  recall= 80.52%  f1= 87.72%  support=16993
+  - 2 (rapeseed          ): precision= 98.58%  recall= 96.57%  f1= 97.56%  support=3236
+  - 3 (corn              ): precision= 98.12%  recall= 96.11%  f1= 97.10%  support=31333
+  - 4 (sunflower         ): precision=  0.00%  recall=  0.00%  f1=  0.00%  support=2
+  - 5 (orchards          ): precision=  6.88%  recall=  7.96%  f1=  7.38%  support=553
+  - 6 (nuts              ): precision=  0.79%  recall=  9.09%  f1=  1.46%  support=11
+  - 7 (permanent meadows ): precision= 62.23%  recall= 51.94%  f1= 56.62%  support=26117
+  - 8 (temporary meadows ): precision= 68.28%  recall= 77.26%  f1= 72.49%  support=38391
+
+----------------- Headline Integration Metrics ------------------
+1. Global Macro F1-Score        : 55.13%
+2. Cereal accuracy (Wheat/Barley): 83.45% (19169/22971)
+3. True-anomaly recall (macro)  : 5.68%
+     - sunflower : recall=  0.00%  support=2
+     - orchards  : recall=  7.96%  support=553
+     - nuts      : recall=  9.09%  support=11
+4. Total fields processed by L3 : 61286
+
+Global 9x9 confusion matrix (rows=true, cols=pred):
+             0     1     2     3     4     5     6     7     8
+  t0:   5487   257     5    31     0     3     0    24   171
+  t1:   2858 13682     8    43     0    14     2    82   304
+  t2:      6     8  3125     6     1     2     0    14    74
+  t3:     37    57     8 30114     8    29     3   105   972
+  t4:      0     0     0     0     0     0     0     0     2
+  t5:      4     7     0     4     2    44    10   226   256
+  t6:      0     0     0     1     0     0     1     5     4
+  t7:     17    47     5   115    20   289    62 13564 11998
+  t8:     90   143    19   378    20   259    48  7775 29659
+
+Writing Excel to: Results\dmoe_pipeline_frh04_20260612_121726.xlsx
+Done.

@@ -1,0 +1,62 @@
+python :
+<local path>
+UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because
+encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+At <local path> char:31
++ ... icultureAi; python scripts/sweep_dmoe_parameters.py --l1-weights arti ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<local path> performance):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  self.transformerencoder = TransformerEncoder(encoder_layer, n_layers, encoder_norm)
+Extraction device: cpu
+L1 generalist: model_type=transformer num_classes=4
+
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+TransformerEncoder_input-dim%3D13_num-classes%3D9_d-model%3D64_d-inner%3D128_n-layers%3D5_n-head%3D2_dropout%3D0.017998
+
+src\agricultureai\models\breizhcrops_gltae.py:129: UserWarning: enable_nested_tensor is
+True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.global_encoder = nn.TransformerEncoder(
+LTAE pretrained weights unavailable; initializing LTAE from scratch.
+L2a cereal: LTAE num_classes=2 seq_len=45
+L2b anomaly gate: gltae num_classes=2 seq_len=45
+L2c meadow expert: msresnet num_classes=2
+L3 protonet: encoder=cnn hidden_dim=64 in_channels=13
+
+Locking L3 prototypes/variances from ['frh01', 'frh02', 'frh03'] (ref_k_shot=50, shrinkage=0.5) ...
+Loading region=frh01 level=L1C (Level-3 few-shot filter) ...
+Loading region=frh02 level=L1C (Level-3 few-shot filter) ...
+Loading region=frh03 level=L1C (Level-3 few-shot filter) ...
+[Warning] Reference pool requested 50 samples for class 3 (Nut Trees), but only 38 are available. Capping at 38.
+[Warning] Reference pool requested 50 samples for class 4 (Sunflowers), but only 17 are available. Capping at 17.
+Locked 5 prototypes of dim 64.
+Loading eval region=frh04 level=L1C (all classes) ...
+
+Cached raw outputs for 122614 samples -> artifacts\cached_logits_4tier.pt
+Loaded cache: artifacts\cached_logits_4tier.pt  meta={'regions': ['frh04'], 'train_regions': ['frh01', 'frh02', 'frh03'], 'level': 'L1C', 'ref_k_shot': 50, 'shrinkage': 0.5, 'seed': 0, 'created': '2026-06-12T09:25:21'}
+Sweeping on device=cpu over 122614 cached samples.
+
+Identity config (t=1, tau=0.05, b=0): acc=74.90%  macro_f1=53.92%  orchard_recall=35.08%
+
+Search: random  configs=5000  filter: acc > 80.69% AND orchard_recall > 35.00%
+
+0/5000 configurations passed the filter.
+No config passed both constraints; ranking ALL configs instead.
+
+================= Top 5 configurations (by macro F1) =================
+#1  t1=1.0283  t2b=0.9829  t2c=1.2536  t3=6.9375  tau_route=0.0302  b_meadow=1.6596  b_tree=0.9847
+     acc=78.15%  macro_f1=55.20%  orchard_recall=7.96%  orchard_precision=7.06%  tree_recall=5.68%  meadow_recall=64.78%
+#2  t1=1.2849  t2b=0.6276  t2c=0.6559  t3=33.5402  tau_route=0.0643  b_meadow=0.7895  b_tree=0.6619
+     acc=78.45%  macro_f1=55.17%  orchard_recall=7.23%  orchard_precision=5.78%  tree_recall=5.44%  meadow_recall=65.03%
+#3  t1=0.6318  t2b=0.5730  t2c=2.7172  t3=11.9989  tau_route=0.0861  b_meadow=1.3791  b_tree=0.6068
+     acc=78.31%  macro_f1=55.16%  orchard_recall=6.51%  orchard_precision=6.03%  tree_recall=5.20%  meadow_recall=64.90%
+#4  t1=1.4487  t2b=0.5362  t2c=1.3119  t3=7.6375  tau_route=0.0185  b_meadow=0.9321  b_tree=0.3746
+     acc=78.05%  macro_f1=55.13%  orchard_recall=11.39%  orchard_precision=5.59%  tree_recall=6.83%  meadow_recall=64.27%
+#5  t1=1.1422  t2b=0.8894  t2c=2.1718  t3=3.6857  tau_route=0.1479  b_meadow=0.9301  b_tree=0.1784
+     acc=78.03%  macro_f1=55.11%  orchard_recall=8.32%  orchard_precision=7.13%  tree_recall=5.80%  meadow_recall=63.89%
+
+Wrote: Results\sweep_dmoe_parameters_20260612_092807.xlsx

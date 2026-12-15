@@ -1,0 +1,39 @@
+=== [07:27:21] clear seed=1 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+epoch 1/10 loss=0.4200 frh04 acc=76.40 orchard=0.00 wheat=81.74 (424s)
+epoch 2/10 loss=0.3830 frh04 acc=79.99 orchard=1.27 wheat=98.15 (400s)
+PAUSED after epoch 2 (time budget); rerun to continue.
+=== [07:41:24] clear seed=1 chunk done
+=== [07:41:40] clear seed=1 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 2
+epoch 3/10 loss=0.3729 frh04 acc=74.15 orchard=41.49 wheat=91.08 (382s)
+epoch 4/10 loss=0.3650 frh04 acc=78.26 orchard=3.26 wheat=86.51 (379s)
+epoch 5/10 loss=0.3586 frh04 acc=80.25 orchard=24.46 wheat=95.27 (395s)
+PAUSED after epoch 5 (time budget); rerun to continue.
+=== [08:01:06] clear seed=1 chunk done
+=== [08:01:27] clear seed=1 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 5
+epoch 6/10 loss=0.3527 frh04 acc=80.96 orchard=21.38 wheat=97.71 (395s)
+epoch 7/10 loss=0.3465 frh04 acc=81.58 orchard=18.84 wheat=97.17 (392s)
+=== [22:29:02] clear seed=1 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 7
+epoch 8/10 loss=0.3413 frh04 acc=81.61 orchard=18.48 wheat=96.78 (536s)
+epoch 9/10 loss=0.3362 frh04 acc=82.12 orchard=15.76 wheat=98.01 (538s)
+PAUSED after epoch 9 (time budget); rerun to continue.
+=== [22:47:05] clear seed=1 chunk done
+=== [22:49:33] clear seed=1 chunk
+dates=clear train=485,781 (median dates 13) eval=122,708
+Resumed after epoch 9
+epoch 10/10 loss=0.3332 frh04 acc=81.99 orchard=16.12 wheat=97.52 (485s)
+after BatchNorm recalibration: frh04 acc=82.13 orchard=18.12 wheat=97.56
+TRAINING DONE
+=== [22:58:55] clear seed=1 chunk done
+=== [22:58:55] clear seed=1 chunk --export eval
+eval: {'acc': 82.42005411220133, 'orchard_recall': 17.21014492753623, 'wheat_recall': 97.81880181080605} TTA8 (294s) -> artifacts\checkpoints\msresnet_l2a_clear_seed1\logits_eval.npz
+=== [23:03:55] clear seed=1 chunk done
+=== [23:04:20] clear seed=1 chunk --export train
+train: {'acc': 84.85140423359498, 'orchard_recall': 31.37490007993605, 'wheat_recall': 98.71777214631996} TTA8 (1177s) -> artifacts\checkpoints\msresnet_l2a_clear_seed1\logits_train.npz
+=== [23:24:07] clear seed=1 chunk done
