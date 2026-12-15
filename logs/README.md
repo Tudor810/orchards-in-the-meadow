@@ -3,6 +3,7 @@
 Copies of the experiment outputs that every number in the paper comes from, plus every log the repository
 README cites. Paths mirror `artifacts/`, where the scripts write them: `logs/X` is a copy of `artifacts/X`.
 The logs are kept as the runs produced them; a few name arms by their working titles (below).
+The exception is `logs/revision/`, which the scripts in `scripts/revision/` write or print (last section).
 
 Table and figure numbers refer to the paper. "Means of three seeds" in the paper are means of the per-seed
 rows printed here.
@@ -20,7 +21,7 @@ rows printed here.
 | `meta_protocol_final.log`, `.json` | Final meta-classifier at the three selection rules and its orchard AP, 35.3 (arm `final`; `noexperts` = one network instead of the three-seed average); naive vs cross-fitted selection (Section 4.2); pretrained MSResNet reference (80.77%) |
 | `orchard_verifier_final/verify_seed{42,1,2}.log`, `.json` | Meta + verifier row, orchard AP 39.1; Table 4 |
 | `model_metrics_frh04.log`, `.json` | Paired rows on the 122,557 parcels with an L1C series: pretrained MSResNet (8-view inputs), meta-classifier, final system; confusion matrices and micro / macro scores |
-| `fig2_ap.log` | Orchard AP of the pretrained MSResNet (18.8), meta-classifier and verifier on those parcels; Fig. 2c |
+| `fig2_ap.log` | Orchard AP of the pretrained MSResNet (18.8), meta-classifier and verifier on those parcels; Fig. 3c (Fig. 2c before the first revision) |
 | `run_cascade_eval.log` | Four-tier cascade row (79.65%, orchard recall 21.74%); cascade cereal accuracy 95.0% with eight views vs 86.5% zero-padded (Section 4.4) |
 | `meta_vs_l2a_network_3seeds.log` | L2A MSResNet on its own vs the meta-classifier |
 | `meta_protocol_l2anet_dial.log` | L2A MSResNet with the same decoding dial (arm `l2anetdial`), paired against the final system |
@@ -48,7 +49,7 @@ rows printed here.
 | `meta_protocol_leakage_final.log`, `.json` | Final design trained on frh01–frh03 vs on out-of-fold frh04 outputs (`final` vs `finaloof`) |
 | `leakage/leakage_ap_ci.log` | Orchard AP of the two, paired intervals |
 
-## Region rotation (Table 6, Fig. 3, Section 4.7)
+## Region rotation (Table 6, Fig. 4, Section 4.7)
 
 | File | Backs |
 | --- | --- |
@@ -58,6 +59,34 @@ rows printed here.
 | `rotation/rotation_ap_ci.log` | Orchard AP intervals for checks 1–2 (B vs A, B vs D) |
 | `rotation/run.log` | Driver log of the whole rotation, including verifier AP intervals (check 3) |
 | `rotation/diagnosis.log`, `verifier_diagnosis.json` | Post-hoc analysis of the verifier on frh03 |
+
+## First revision (Supplementary Tables S1–S14)
+
+Post-hoc analyses in `logs/revision/`; the script of the same name is in `scripts/revision/` unless another one is
+given. A temporary folder path was removed from four `verifier_checks` logs; nothing else was edited. `M1` and `M3`
+in the summary log are working titles.
+
+| File | Backs |
+| --- | --- |
+| `clear_dates_by_class.log`, `clear_vs_cloud_free_dates.log`, `mask_decomposition.log` | Table S2: clear dates by class, what each step of the clear-date test removes, and changed thresholds |
+| `meta_operating_points.log`, `verifier_operating_points_seed{42,1,2}.log` | Tables S3 and S7: operating points with intervals and counts, candidate threshold, precision at fixed recall, selection floors |
+| `rotation_operating_points.log` | Table S4 |
+| `pooled_intervals.log` | Table S5: seed against spatial variability |
+| `training_region_thresholds_seed{42,1,2}.log`, `.json` | Table S6: operating points chosen on the training regions only |
+| `verifier_variants_seed{42,1,2}.log`, `.json` | Table S7: ways to combine the meta and verifier scores; candidate threshold |
+| `thresholds_and_variants_summary.log` | Means over the seeds of the two rows above (`summarize_thresholds_and_variants.py`) |
+| `verifier_checks_seed*.log`, `.json` | Table S8: feature groups removed, 5 and 20 neighbors (`parcel_centroids.py` first, log `parcel_centroids.log`); confusion of the verifier's errors |
+| `one_vs_two_stages.log` | Table S9 |
+| `macro_f1_seven_classes.log` | Macro F1 over the seven classes with enough test parcels (Section 4.3) |
+| `parcel_sets.log` | Parcels with an L1C series, an L2A series, or both (Section 3.1) |
+| `l1c_missingness.log` | Accuracy on the 151 test parcels without an L1C series (Section 3.1) |
+| `expert_blocks_ap_ci.log` | Orchard AP with and without the expert blocks, paired intervals (`scripts/meta/paired_ap_ci.py`) |
+| `size_control_{run,protocol,ap_ci,folds}.log` | Table S13 (a, b): meta-classifier trained on one fifth of the training regions |
+| `nested_stacking_{run,protocol,ap_ci}.log` | Table S13 (c, d): training features from out-of-fold networks |
+| `phenology_sensitivity_{run,protocol,ap_ci}.log`, `phenology_sensitivity_summary.json` | Table S14 (scored by `score_phenology_sensitivity.py`) |
+| `cascade_dial.log` | Section S1: the cascade with the decision dial |
+
+Tables S10 and S11 come from `model_metrics_frh04.json`; the second part of Table S3 from `meta_protocol_e2e.log`.
 
 ## Cited in the README only
 

@@ -1,0 +1,283 @@
+{
+ "seed": 2,
+ "n_eval": 122708,
+ "orchards": 552,
+ "tau_keep0.95": {
+  "keep_train_orchards": 0.95,
+  "tau": 0.00574,
+  "train_candidates": 44711,
+  "train_candidate_orchards": 2376,
+  "frh04_candidates": 13700,
+  "frh04_candidate_share_pct": 11.16,
+  "frh04_candidate_orchards": 505,
+  "frh04_candidate_recall_pct": 91.49,
+  "frh04_candidate_precision_pct": 3.69,
+  "ap": 38.23,
+  "ap_diff": 3.54,
+  "ci": [
+   1.98,
+   5.24
+  ],
+  "p60": 17.91,
+  "p75": 8.35,
+  "op": {
+   "accuracy-first": {
+    "accuracy": 82.93,
+    "orchard_recall": 36.41,
+    "orchard_precision": 46.96,
+    "orchard_f1": 41.02
+   },
+   "acc>=81 max orchard": {
+    "accuracy": 81.03,
+    "orchard_recall": 74.28,
+    "orchard_precision": 8.51,
+    "orchard_f1": 15.27
+   }
+  }
+ },
+ "tau_keep0.90": {
+  "keep_train_orchards": 0.9,
+  "tau": 0.01768,
+  "train_candidates": 26312,
+  "train_candidate_orchards": 2251,
+  "frh04_candidates": 7951,
+  "frh04_candidate_share_pct": 6.48,
+  "frh04_candidate_orchards": 470,
+  "frh04_candidate_recall_pct": 85.14,
+  "frh04_candidate_precision_pct": 5.91,
+  "ap": 39.02,
+  "ap_diff": 4.34,
+  "ci": [
+   2.65,
+   6.11
+  ],
+  "p60": 19.66,
+  "p75": 9.18,
+  "op": {
+   "accuracy-first": {
+    "accuracy": 82.92,
+    "orchard_recall": 37.5,
+    "orchard_precision": 46.41,
+    "orchard_f1": 41.48
+   },
+   "acc>=81 max orchard": {
+    "accuracy": 81.0,
+    "orchard_recall": 76.45,
+    "orchard_precision": 8.49,
+    "orchard_f1": 15.29
+   }
+  }
+ },
+ "tau_keep0.80": {
+  "keep_train_orchards": 0.8,
+  "tau": 0.06734,
+  "train_candidates": 12657,
+  "train_candidate_orchards": 2001,
+  "frh04_candidates": 3499,
+  "frh04_candidate_share_pct": 2.85,
+  "frh04_candidate_orchards": 368,
+  "frh04_candidate_recall_pct": 66.67,
+  "frh04_candidate_precision_pct": 10.52,
+  "ap": 37.77,
+  "ap_diff": 3.09,
+  "ci": [
+   1.6,
+   4.56
+  ],
+  "p60": 15.31,
+  "p75": 8.25,
+  "op": {
+   "accuracy-first": {
+    "accuracy": 82.91,
+    "orchard_recall": 36.05,
+    "orchard_precision": 43.64,
+    "orchard_f1": 39.48
+   },
+   "acc>=81 max orchard": {
+    "accuracy": 81.02,
+    "orchard_recall": 74.28,
+    "orchard_precision": 8.29,
+    "orchard_f1": 14.92
+   }
+  }
+ },
+ "combinations": {
+  "meta score alone": {
+   "ap": 34.69,
+   "ap_diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p60": 13.87,
+   "p75": 8.25,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.85,
+     "orchard_recall": 36.23,
+     "orchard_precision": 34.9,
+     "orchard_f1": 35.56
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.02,
+     "orchard_recall": 74.28,
+     "orchard_precision": 8.29,
+     "orchard_f1": 14.92
+    }
+   }
+  },
+  "paper: candidates first, 1 + v": {
+   "ap": 39.02,
+   "ap_diff": 4.34,
+   "ci": [
+    2.65,
+    6.11
+   ],
+   "p60": 19.66,
+   "p75": 9.18,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.92,
+     "orchard_recall": 37.5,
+     "orchard_precision": 46.41,
+     "orchard_f1": 41.48
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.0,
+     "orchard_recall": 76.45,
+     "orchard_precision": 8.49,
+     "orchard_f1": 15.29
+    }
+   }
+  },
+  "gating only: candidates first, 1 + meta": {
+   "ap": 34.69,
+   "ap_diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p60": 13.87,
+   "p75": 8.25,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.85,
+     "orchard_recall": 36.23,
+     "orchard_precision": 34.9,
+     "orchard_f1": 35.56
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.02,
+     "orchard_recall": 74.28,
+     "orchard_precision": 8.29,
+     "orchard_f1": 14.92
+    }
+   }
+  },
+  "v replaces meta on candidates (no +1)": {
+   "ap": 37.61,
+   "ap_diff": 2.92,
+   "ci": [
+    1.23,
+    4.71
+   ],
+   "p60": 14.54,
+   "p75": 4.48,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.92,
+     "orchard_recall": 37.5,
+     "orchard_precision": 46.41,
+     "orchard_f1": 41.48
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.03,
+     "orchard_recall": 67.03,
+     "orchard_precision": 7.82,
+     "orchard_f1": 14.01
+    }
+   }
+  },
+  "product meta*v on candidates, meta elsewhere": {
+   "ap": 33.32,
+   "ap_diff": -1.37,
+   "ci": [
+    -2.63,
+    -0.03
+   ],
+   "p60": 3.97,
+   "p75": 1.82,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.92,
+     "orchard_recall": 36.41,
+     "orchard_precision": 45.07,
+     "orchard_f1": 40.28
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.04,
+     "orchard_recall": 53.26,
+     "orchard_precision": 6.54,
+     "orchard_f1": 11.65
+    }
+   }
+  },
+  "v on all parcels (no gating)": {
+   "ap": 16.69,
+   "ap_diff": -17.99,
+   "ci": [
+    -21.26,
+    -14.83
+   ],
+   "p60": 0.66,
+   "p75": 0.62,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 73.25,
+     "orchard_recall": 32.79,
+     "orchard_precision": 1.48,
+     "orchard_f1": 2.82
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.07,
+     "orchard_recall": 23.55,
+     "orchard_precision": 5.21,
+     "orchard_f1": 8.54
+    }
+   }
+  },
+  "product meta*v on all parcels (no gating)": {
+   "ap": 38.14,
+   "ap_diff": 3.45,
+   "ci": [
+    2.24,
+    4.76
+   ],
+   "p60": 16.16,
+   "p75": 8.84,
+   "op": {
+    "accuracy-first": {
+     "accuracy": 82.92,
+     "orchard_recall": 36.41,
+     "orchard_precision": 45.07,
+     "orchard_f1": 40.28
+    },
+    "acc>=81 max orchard": {
+     "accuracy": 81.02,
+     "orchard_recall": 76.45,
+     "orchard_precision": 8.58,
+     "orchard_f1": 15.43
+    }
+   }
+  }
+ },
+ "candidates_are_top_k_of_meta": true,
+ "candidate_set": {
+  "n": 7951,
+  "orchards": 470,
+  "orchard_share_pct": 5.91,
+  "ap_meta_within": 40.13,
+  "ap_verifier_within": 45.22,
+  "ap_ceiling_perfect_within_candidates": 85.66
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "seed": 2,
+ "train_oof_argmax": {
+  "accuracy": 84.46,
+  "orchard_recall": 60.91,
+  "orchard_precision": 40.72,
+  "orchard_f1": 48.81
+ },
+ "frh04_argmax": {
+  "accuracy": 82.75,
+  "orchard_recall": 42.39,
+  "orchard_precision": 26.99,
+  "orchard_f1": 32.98
+ },
+ "dial": {
+  "accuracy-first": {
+   "train_choice_index": 0,
+   "on_training_regions": {
+    "accuracy": 84.46,
+    "orchard_recall": 60.91,
+    "orchard_precision": 40.72,
+    "orchard_f1": 48.81
+   },
+   "frh04_training_only": {
+    "accuracy": 82.75,
+    "orchard_recall": 42.39,
+    "orchard_precision": 26.99,
+    "orchard_f1": 32.98
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 82.75,
+    "orchard_recall": 42.39,
+    "orchard_precision": 26.99,
+    "orchard_f1": 32.98
+   },
+   "crossfit_fold_picks": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "orchard-first (acc>=80.69)": {
+   "train_choice_index": 46,
+   "on_training_regions": {
+    "accuracy": 81.2,
+    "orchard_recall": 92.01,
+    "orchard_precision": 7.2,
+    "orchard_f1": 13.35
+   },
+   "frh04_training_only": {
+    "accuracy": 78.76,
+    "orchard_recall": 88.41,
+    "orchard_precision": 5.03,
+    "orchard_f1": 9.51
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 80.94,
+    "orchard_recall": 75.72,
+    "orchard_precision": 8.07,
+    "orchard_f1": 14.59
+   },
+   "crossfit_fold_picks": [
+    36,
+    42,
+    36,
+    36,
+    36
+   ]
+  },
+  "acc>=81 max orchard": {
+   "train_choice_index": 46,
+   "on_training_regions": {
+    "accuracy": 81.2,
+    "orchard_recall": 92.01,
+    "orchard_precision": 7.2,
+    "orchard_f1": 13.35
+   },
+   "frh04_training_only": {
+    "accuracy": 78.76,
+    "orchard_recall": 88.41,
+    "orchard_precision": 5.03,
+    "orchard_f1": 9.51
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 81.21,
+    "orchard_recall": 73.73,
+    "orchard_precision": 8.85,
+    "orchard_f1": 15.81
+   },
+   "crossfit_fold_picks": [
+    36,
+    36,
+    35,
+    35,
+    35
+   ]
+  }
+ },
+ "meta-thr": {
+  "accuracy-first": {
+   "train_choice_index": 311,
+   "on_training_regions": {
+    "accuracy": 84.58,
+    "orchard_recall": 43.69,
+    "orchard_precision": 71.86,
+    "orchard_f1": 54.34
+   },
+   "frh04_training_only": {
+    "accuracy": 82.92,
+    "orchard_recall": 26.99,
+    "orchard_precision": 51.03,
+    "orchard_f1": 35.31
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 82.85,
+    "orchard_recall": 35.69,
+    "orchard_precision": 34.87,
+    "orchard_f1": 35.27
+   },
+   "crossfit_fold_picks": [
+    304,
+    304,
+    307,
+    303,
+    304
+   ]
+  },
+  "orchard-first (acc>=80.69)": {
+   "train_choice_index": 59,
+   "on_training_regions": {
+    "accuracy": 80.7,
+    "orchard_recall": 93.09,
+    "orchard_precision": 6.49,
+    "orchard_f1": 12.14
+   },
+   "frh04_training_only": {
+    "accuracy": 78.18,
+    "orchard_recall": 89.31,
+    "orchard_precision": 4.5,
+    "orchard_f1": 8.56
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 80.71,
+    "orchard_recall": 77.36,
+    "orchard_precision": 7.6,
+    "orchard_f1": 13.84
+   },
+   "crossfit_fold_picks": [
+    182,
+    176,
+    192,
+    186,
+    186
+   ]
+  },
+  "acc>=81 max orchard": {
+   "train_choice_index": 78,
+   "on_training_regions": {
+    "accuracy": 81.02,
+    "orchard_recall": 92.49,
+    "orchard_precision": 6.93,
+    "orchard_f1": 12.9
+   },
+   "frh04_training_only": {
+    "accuracy": 78.55,
+    "orchard_recall": 88.77,
+    "orchard_precision": 4.81,
+    "orchard_f1": 9.12
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 81.02,
+    "orchard_recall": 74.28,
+    "orchard_precision": 8.29,
+    "orchard_f1": 14.92
+   },
+   "crossfit_fold_picks": [
+    197,
+    192,
+    206,
+    203,
+    203
+   ]
+  }
+ },
+ "verifier": {
+  "accuracy-first": {
+   "train_choice_index": 313,
+   "on_training_regions": {
+    "accuracy": 84.57,
+    "orchard_recall": 41.89,
+    "orchard_precision": 71.83,
+    "orchard_f1": 52.92
+   },
+   "frh04_training_only": {
+    "accuracy": 82.94,
+    "orchard_recall": 23.19,
+    "orchard_precision": 67.37,
+    "orchard_f1": 34.5
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 82.92,
+    "orchard_recall": 36.41,
+    "orchard_precision": 46.21,
+    "orchard_f1": 40.73
+   },
+   "crossfit_fold_picks": [
+    305,
+    306,
+    306,
+    305,
+    305
+   ]
+  },
+  "orchard-first (acc>=80.69)": {
+   "train_choice_index": 59,
+   "on_training_regions": {
+    "accuracy": 80.7,
+    "orchard_recall": 93.09,
+    "orchard_precision": 6.49,
+    "orchard_f1": 12.14
+   },
+   "frh04_training_only": {
+    "accuracy": 78.18,
+    "orchard_recall": 89.31,
+    "orchard_precision": 4.5,
+    "orchard_f1": 8.56
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 80.72,
+    "orchard_recall": 78.99,
+    "orchard_precision": 7.8,
+    "orchard_f1": 14.2
+   },
+   "crossfit_fold_picks": [
+    186,
+    175,
+    191,
+    189,
+    189
+   ]
+  },
+  "acc>=81 max orchard": {
+   "train_choice_index": 78,
+   "on_training_regions": {
+    "accuracy": 81.02,
+    "orchard_recall": 92.49,
+    "orchard_precision": 6.93,
+    "orchard_f1": 12.9
+   },
+   "frh04_training_only": {
+    "accuracy": 78.55,
+    "orchard_recall": 88.77,
+    "orchard_precision": 4.81,
+    "orchard_f1": 9.12
+   },
+   "frh04_crossfitted_other_folds": {
+    "accuracy": 81.01,
+    "orchard_recall": 76.45,
+    "orchard_precision": 8.51,
+    "orchard_f1": 15.31
+   },
+   "crossfit_fold_picks": [
+    198,
+    191,
+    206,
+    203,
+    201
+   ]
+  }
+ }
+}

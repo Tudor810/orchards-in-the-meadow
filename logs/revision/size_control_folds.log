@@ -1,0 +1,6 @@
+size-matched control on each fifth of the training regions (seed 42, m = 1)
+fold 0: AP 32.74 | oof - sub +1.86 [-0.35,+4.07] | sub - full -2.54 [-3.76,-1.45] | default decode acc 82.60 R 32.4 P 35.7
+fold 1: AP 33.92 | oof - sub +0.67 [-1.56,+2.94] | sub - full -1.36 [-2.65,-0.13] | default decode acc 82.79 R 33.7 P 36.2
+fold 2: AP 33.27 | oof - sub +1.33 [-1.25,+3.76] | sub - full -2.01 [-3.19,-0.84] | default decode acc 82.64 R 34.4 P 32.8
+fold 3: AP 32.26 | oof - sub +2.34 [-0.06,+4.94] | sub - full -3.02 [-4.23,-1.89] | default decode acc 82.63 R 36.6 P 30.2
+fold 4: AP 33.85 | oof - sub +0.75 [-1.74,+3.15] | sub - full -1.43 [-2.30,-0.54] | default decode acc 82.30 R 35.7 P 33.8

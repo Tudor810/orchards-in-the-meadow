@@ -1,0 +1,32 @@
+seed 1: tau 0.0176; frh04 candidates 7,861 (6.41% of parcels) holding 465 of 552 orchards (upper bound on verifier recall 84.2%); meadows among candidates 7,125
+k = 10 neighbour features recomputed from cached centroids equal the stored ones: True
+  fitted all (paper, k=10)    188 features (20s)
+  fitted all - neighbours     184 features (16s)
+  fitted all - geometry       184 features (18s)
+  fitted all - monthly         32 features (3s)
+  fitted all - pheno          173 features (15s)
+  fitted all, k=5             188 features (14s)
+  fitted all, k=20            188 features (24s)
+
+frh04 orchard ranking (seed 1; paired AP differences, 1000 block resamples, rng 0):
+arm                            AP  P@36%R  P@60%R  P@75%R           vs meta score          vs all (paper)
+meta score (no verifier)    35.10   36.38   13.98    8.40                       -                       -
+all (paper, k=10)           38.93   45.85   18.25    9.30   +3.83 [+2.32,+5.43]                       -
+all - neighbours            36.87   39.96   15.48    8.40   +1.77 [+0.57,+2.86]   -2.06 [-3.41,-0.80]
+all - geometry              38.06   44.72   17.95    8.50   +2.96 [+1.57,+4.51]   -0.87 [-1.61,-0.11]
+all - monthly               36.62   39.56   14.72    8.69   +1.52 [+0.10,+2.78]   -2.31 [-3.38,-1.18]
+all - pheno                 39.40   45.64   18.76    9.56   +4.30 [+2.71,+5.88]   +0.47 [-0.19,+1.05]
+all, k=5                    39.14   45.85   18.44    9.75   +4.04 [+2.36,+5.72]   +0.21 [-0.58,+0.90]
+all, k=20                   38.77   43.36   17.09    8.57   +3.68 [+2.31,+5.08]   -0.15 [-0.90,+0.62]
+
+Cross-fitted operating points (orchard where score >= t, else the meta argmax without orchards):
+  meta score (no verifier)   accuracy-first       acc 82.83  orchard R 35.7 P 34.7 F1 35.2
+  meta score (no verifier)   acc>=81 max orchard  acc 81.00  orchard R 74.5 P 8.4 F1 15.0
+  all (paper, k=10)          accuracy-first       acc 82.90  orchard R 36.1 P 44.6 F1 39.9
+  all (paper, k=10)          acc>=81 max orchard  acc 81.01  orchard R 76.8 P 8.7 F1 15.6
+  all - neighbours           accuracy-first       acc 82.86  orchard R 36.2 P 38.9 F1 37.5
+  all - neighbours           acc>=81 max orchard  acc 81.01  orchard R 75.2 P 8.5 F1 15.3
+  all, k=5                   accuracy-first       acc 82.90  orchard R 36.2 P 44.8 F1 40.1
+  all, k=5                   acc>=81 max orchard  acc 81.00  orchard R 78.3 P 8.7 F1 15.7
+  all, k=20                  accuracy-first       acc 82.89  orchard R 36.8 P 42.3 F1 39.3
+  all, k=20                  acc>=81 max orchard  acc 81.04  orchard R 75.2 P 8.5 F1 15.3

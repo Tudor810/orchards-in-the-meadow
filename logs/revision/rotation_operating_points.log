@@ -1,0 +1,8 @@
+frh01 B seed 42 accuracy_first  accuracy 83.51 [82.76,84.26]  orch precision 22.36 [18.00,26.55]  orch recall 51.44 [45.05,57.79] | orchards 937 TP 482 FP 1674 (86s)
+frh01 B seed 42 orchard_first   accuracy 80.76 [79.98,81.59]  orch precision 6.57 [5.30,7.89]  orch recall 81.32 [76.73,85.54] | orchards 937 TP 762 FP 10830 (86s)
+frh02 B seed 42 accuracy_first  accuracy 82.70 [82.02,83.29]  orch precision 9.03 [6.44,12.22]  orch recall 52.87 [45.25,60.10] | orchards 348 TP 184 FP 1854 (32s)
+frh02 B seed 42 orchard_first   accuracy 80.84 [80.06,81.53]  orch precision 3.79 [2.77,4.99]  orch recall 72.99 [65.86,79.39] | orchards 348 TP 254 FP 6447 (32s)
+frh03 B seed 42 accuracy_first  accuracy 80.09 [79.27,80.84]  orch precision 18.48 [15.72,21.40]  orch recall 67.05 [62.69,71.03] | orchards 1217 TP 816 FP 3599 (40s)
+frh03 B seed 42 orchard_first   accuracy 80.09 [79.27,80.84]  orch precision 18.48 [15.72,21.40]  orch recall 67.05 [62.69,71.03] | orchards 1217 TP 816 FP 3599 (40s)
+frh04 B seed 42 accuracy_first  accuracy 82.33 [81.46,83.18]  orch precision 17.60 [14.46,21.01]  orch recall 50.91 [44.97,56.84] | orchards 552 TP 281 FP 1316 (22s)
+frh04 B seed 42 orchard_first   accuracy 80.85 [79.93,81.75]  orch precision 8.04 [6.90,9.25]  orch recall 75.00 [69.72,80.20] | orchards 552 TP 414 FP 4736 (22s)

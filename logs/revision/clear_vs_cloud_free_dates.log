@@ -1,0 +1,2 @@
+train: parcels 485,781; mask dates 5,943,401 vs CLD=0 dates 5,892,461 (+0.86%); identical count 77.5% of parcels; diff p1/p5/median/p95/p99 = [-1. -1.  0.  1.  2.]
+test: parcels 122,708; mask dates 1,605,921 vs CLD=0 dates 1,594,280 (+0.73%); identical count 83.1% of parcels; diff p1/p5/median/p95/p99 = [-1.  0.  0.  1.  2.]

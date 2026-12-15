@@ -1,0 +1,37 @@
+seed 2: tau 0.0177; frh04 candidates 7,951 (6.48% of parcels) holding 470 of 552 orchards (upper bound on verifier recall 85.1%); meadows among candidates 7,211
+k = 10 neighbour features recomputed from cached centroids equal the stored ones: True
+  fitted all (paper, k=10)    188 features (16s)
+
+frh04 orchard ranking (seed 2; paired AP differences, 1000 block resamples, rng 0):
+arm                            AP  P@36%R  P@60%R  P@75%R           vs meta score          vs all (paper)
+meta score (no verifier)    34.69   35.73   13.87    8.25                       -                       -
+all (paper, k=10)           39.02   47.84   19.66    9.18   +4.34 [+2.65,+6.11]                       -
+
+Cross-fitted operating points (orchard where score >= t, else the meta argmax without orchards):
+  meta score (no verifier)   accuracy-first       acc 82.85  orchard R 36.2 P 34.9 F1 35.6
+  meta score (no verifier)   acc>=81 max orchard  acc 81.02  orchard R 74.3 P 8.3 F1 14.9
+  all (paper, k=10)          accuracy-first       acc 82.92  orchard R 37.5 P 46.4 F1 41.5
+  all (paper, k=10)          acc>=81 max orchard  acc 81.00  orchard R 76.4 P 8.5 F1 15.3
+
+Orchard counts and 95% block-bootstrap intervals (2000 resamples over the 10 km blocks, rng 0):
+
+  [accuracy-first]
+    meta     acc 82.85 [81.98,83.68] (101,662 of 122,708 correct) | orchards predicted 573 (inside candidates 573): TP 200, FP 373, FN 352 | P 34.9 [28.4,41.9] R 36.2 [30.2,42.2] F1 35.6 [30.0,41.1]
+             FP by true class {'wheat': 2, 'corn': 6, 'nuts': 2, 'perm_meadow': 212, 'temp_meadow': 151} | FN by predicted class {'barley': 3, 'wheat': 1, 'rapeseed': 1, 'corn': 2, 'perm_meadow': 198, 'temp_meadow': 147} | 151 parcels w/o L1C: acc 84.8%, orchards found 0 of 3
+    verifier acc 82.92 [82.07,83.74] (101,755 of 122,708 correct) | orchards predicted 446 (inside candidates 446): TP 207, FP 239, FN 345 | P 46.4 [38.7,54.8] R 37.5 [31.4,43.7] F1 41.5 [35.2,47.4]
+             FP by true class {'wheat': 2, 'corn': 6, 'nuts': 4, 'perm_meadow': 120, 'temp_meadow': 107} | FN by predicted class {'barley': 3, 'wheat': 1, 'rapeseed': 1, 'corn': 2, 'perm_meadow': 194, 'temp_meadow': 144} | 151 parcels w/o L1C: acc 84.8%, orchards found 0 of 3
+    verifier - meta: accuracy +0.08 [+0.05,+0.10] | orchard_recall +1.27 [-1.13,+3.97] | orchard_precision +11.51 [+8.48,+14.85] | orchard_f1 +5.93 [+3.46,+8.57]
+
+  [acc>=81 max orchard]
+    meta     acc 81.02 [80.15,81.90] (99,412 of 122,708 correct) | orchards predicted 4945 (inside candidates 4945): TP 410, FP 4535, FN 142 | P 8.3 [7.1,9.6] R 74.3 [69.3,79.0] F1 14.9 [12.9,17.0]
+             FP by true class {'barley': 16, 'wheat': 26, 'rapeseed': 6, 'corn': 121, 'nuts': 5, 'perm_meadow': 2122, 'temp_meadow': 2239} | FN by predicted class {'barley': 3, 'wheat': 1, 'corn': 2, 'perm_meadow': 77, 'temp_meadow': 59} | 151 parcels w/o L1C: acc 85.4%, orchards found 2 of 3
+    verifier acc 81.00 [80.11,81.91] (99,396 of 122,708 correct) | orchards predicted 4969 (inside candidates 4969): TP 422, FP 4547, FN 130 | P 8.5 [7.2,9.9] R 76.4 [72.5,80.1] F1 15.3 [13.2,17.6]
+             FP by true class {'barley': 19, 'wheat': 38, 'rapeseed': 11, 'corn': 115, 'nuts': 5, 'perm_meadow': 2160, 'temp_meadow': 2199} | FN by predicted class {'barley': 2, 'wheat': 1, 'corn': 2, 'perm_meadow': 67, 'temp_meadow': 58} | 151 parcels w/o L1C: acc 85.4%, orchards found 2 of 3
+    verifier - meta: accuracy -0.01 [-0.08,+0.06] | orchard_recall +2.17 [-0.64,+4.94] | orchard_precision +0.20 [-0.14,+0.59] | orchard_f1 +0.37 [-0.24,+1.04]
+
+Threshold-free metrics with 95% block-bootstrap intervals (1000 resamples, rng 0):
+  meta score (no verifier)   ap 34.69 [29.11,40.94] | p36 35.73 [24.29,50.73] | p60 13.87 [9.98,18.21] | p75 8.25 [6.57,10.61]
+  all (paper, k=10)          ap 39.02 [32.71,45.64] | p36 47.84 [32.84,60.65] | p60 19.66 [13.05,27.81] | p75 9.18 [6.99,11.81]
+
+-> <out dir>/verifier_checks_seed2_counts.json (77s)
+exit 0

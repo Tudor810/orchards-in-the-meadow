@@ -1,0 +1,242 @@
+Out-of-sample decode selection on frh04 (122,708 parcels, 552 orchards)
+Spatial cross-fitting: 10 km blocks (100 blocks), 5 folds, seed 0
+  fold 0: 24,407 parcels, 102 orchards
+  fold 1: 25,915 parcels, 117 orchards
+  fold 2: 23,834 parcels,  99 orchards
+  fold 3: 24,835 parcels, 137 orchards
+  fold 4: 23,717 parcels,  97 orchards
+Meta-classifier trained on frh01-frh03; decode config selected on the other folds only.
+Rules: accuracy_first (max acc | orchard>=35), orchard_first (max orchard | acc>=80.69), closest_stretch
+
+Reference (L1C eval set, 122,614 parcels; not paired with these rows):
+  MSResNet (stock transform, README):               acc=80.77 orchR=15.73 wheat=97.58
+
+=== Rule: accuracy_first ============================================================
+arm/seed               | naive (selected on frh04)   | cross-fitted, 95% block-bootstrap CI
+                       |    acc  orchR  orchP  |    acc CI               orchR CI               orchP orchF1  wheat macroF1
+paper/seed42           |  82.65  48.55  21.37  |  82.65 [81.80,83.46]  48.55 [42.98,54.12]  21.37  29.68  98.25   62.07
+paper/seed1            |  82.68  48.19  21.77  |  82.68 [81.86,83.48]  48.19 [42.75,53.79]  21.77  29.99  98.25   62.11
+paper/seed2            |  82.69  49.28  22.02  |  82.69 [81.83,83.50]  49.28 [44.09,54.46]  22.02  30.44  98.27   62.17
+mow_loose/seed42       |  82.70  48.37  20.97  |  82.70 [81.86,83.50]  48.37 [42.74,53.99]  20.97  29.26  98.26   62.04
+mow_loose/seed1        |  82.67  48.55  21.30  |  82.67 [81.85,83.46]  48.55 [43.12,53.98]  21.30  29.61  98.28   62.07
+mow_loose/seed2        |  82.79  48.01  21.23  |  82.79 [81.96,83.58]  48.01 [42.64,53.52]  21.23  29.44  98.27   62.10
+mow_strict/seed42      |  82.61  49.09  21.12  |  82.61 [81.77,83.43]  49.09 [43.61,54.66]  21.12  29.54  98.27   62.04
+mow_strict/seed1       |  82.70  48.19  21.70  |  82.70 [81.89,83.50]  48.19 [42.94,53.33]  21.70  29.92  98.27   62.12
+mow_strict/seed2       |  82.71  48.37  21.85  |  82.71 [81.86,83.53]  48.37 [42.99,53.62]  21.85  30.10  98.26   62.14
+late15/seed42          |  82.66  48.01  21.39  |  82.66 [81.83,83.43]  48.01 [42.69,53.11]  21.39  29.59  98.23   62.04
+late15/seed1           |  82.67  48.73  21.25  |  82.67 [81.84,83.46]  48.73 [43.80,53.73]  21.25  29.59  98.26   62.06
+late15/seed2           |  82.69  48.37  21.26  |  82.69 [81.84,83.49]  48.37 [43.29,53.64]  21.26  29.54  98.31   62.07
+early15/seed42         |  82.65  49.09  21.04  |  82.65 [81.81,83.45]  49.09 [43.84,54.50]  21.04  29.46  98.28   62.05
+early15/seed1          |  82.62  49.09  21.06  |  82.62 [81.78,83.42]  49.09 [43.92,54.46]  21.06  29.47  98.27   62.03
+early15/seed2          |  82.66  48.19  21.23  |  82.66 [81.81,83.49]  48.19 [42.60,53.90]  21.23  29.47  98.30   62.05
+clearmask/seed42       |  82.64  48.73  21.23  |  82.64 [81.80,83.45]  48.73 [43.31,54.18]  21.23  29.58  98.30   62.07
+clearmask/seed1        |  82.64  48.01  21.03  |  82.64 [81.81,83.45]  48.01 [42.63,53.41]  21.03  29.25  98.24   62.01
+clearmask/seed2        |  82.67  48.37  22.14  |  82.67 [81.82,83.50]  48.37 [42.94,53.72]  22.14  30.38  98.28   62.16
+  paper over 3 seeds (mean+/-sd): accuracy=82.67+/-0.02  orchard_recall=48.67+/-0.55  orchard_precision=21.72+/-0.33  macro_f1=62.12+/-0.05
+  mow_loose over 3 seeds (mean+/-sd): accuracy=82.72+/-0.06  orchard_recall=48.31+/-0.28  orchard_precision=21.17+/-0.17  macro_f1=62.07+/-0.03
+  mow_strict over 3 seeds (mean+/-sd): accuracy=82.67+/-0.05  orchard_recall=48.55+/-0.48  orchard_precision=21.56+/-0.38  macro_f1=62.10+/-0.05
+  late15 over 3 seeds (mean+/-sd): accuracy=82.67+/-0.02  orchard_recall=48.37+/-0.36  orchard_precision=21.30+/-0.08  macro_f1=62.05+/-0.01
+  early15 over 3 seeds (mean+/-sd): accuracy=82.64+/-0.02  orchard_recall=48.79+/-0.52  orchard_precision=21.11+/-0.10  macro_f1=62.04+/-0.01
+  clearmask over 3 seeds (mean+/-sd): accuracy=82.65+/-0.02  orchard_recall=48.37+/-0.36  orchard_precision=21.47+/-0.59  macro_f1=62.08+/-0.07
+  paper/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  paper/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  paper/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_loose/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_loose/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_loose/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_strict/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_strict/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  mow_strict/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  late15/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  late15/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  late15/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  early15/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  early15/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  early15/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  clearmask/seed42: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  clearmask/seed1: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  clearmask/seed2: naive pick arith_xgb0.7 m=1 b_o=0 b_m=0; fold picks arith_xgb0.7 m=1 b_o=0 b_m=0 x5
+  Paired differences (block bootstrap, same resamples):
+    mow_loose/seed42 - paper/seed42: accuracy +0.04 [-0.02,+0.11] P(>0)=0.88 | orchard_recall -0.18 [-1.10,+0.77] P(>0)=0.28 | orchard_f1 -0.42 [-0.99,+0.12] P(>0)=0.07 | macro_f1 -0.03 [-0.11,+0.04] P(>0)=0.19
+    mow_loose/seed1 - paper/seed1: accuracy -0.02 [-0.08,+0.05] P(>0)=0.32 | orchard_recall +0.36 [-0.52,+1.26] P(>0)=0.75 | orchard_f1 -0.38 [-1.06,+0.26] P(>0)=0.13 | macro_f1 -0.04 [-0.14,+0.04] P(>0)=0.16
+    mow_loose/seed2 - paper/seed2: accuracy +0.10 [+0.02,+0.18] P(>0)=1.00 | orchard_recall -1.27 [-2.32,-0.21] P(>0)=0.00 | orchard_f1 -1.00 [-1.67,-0.32] P(>0)=0.00 | macro_f1 -0.07 [-0.16,+0.01] P(>0)=0.06
+    mow_strict/seed42 - paper/seed42: accuracy -0.04 [-0.11,+0.03] P(>0)=0.11 | orchard_recall +0.54 [-0.37,+1.46] P(>0)=0.84 | orchard_f1 -0.14 [-0.78,+0.47] P(>0)=0.32 | macro_f1 -0.03 [-0.12,+0.06] P(>0)=0.24
+    mow_strict/seed1 - paper/seed1: accuracy +0.02 [-0.05,+0.08] P(>0)=0.70 | orchard_recall +0.00 [-1.22,+1.18] P(>0)=0.46 | orchard_f1 -0.07 [-0.84,+0.65] P(>0)=0.44 | macro_f1 +0.00 [-0.09,+0.09] P(>0)=0.54
+    mow_strict/seed2 - paper/seed2: accuracy +0.02 [-0.04,+0.09] P(>0)=0.74 | orchard_recall -0.91 [-2.00,+0.22] P(>0)=0.05 | orchard_f1 -0.34 [-1.03,+0.39] P(>0)=0.18 | macro_f1 -0.03 [-0.13,+0.07] P(>0)=0.27
+    late15/seed42 - paper/seed42: accuracy +0.00 [-0.09,+0.10] P(>0)=0.52 | orchard_recall -0.54 [-2.55,+1.39] P(>0)=0.26 | orchard_f1 -0.09 [-1.40,+1.03] P(>0)=0.45 | macro_f1 -0.03 [-0.19,+0.10] P(>0)=0.34
+    late15/seed1 - paper/seed1: accuracy -0.01 [-0.09,+0.07] P(>0)=0.34 | orchard_recall +0.54 [-1.05,+2.34] P(>0)=0.70 | orchard_f1 -0.40 [-1.43,+0.64] P(>0)=0.22 | macro_f1 -0.06 [-0.19,+0.07] P(>0)=0.17
+    late15/seed2 - paper/seed2: accuracy +0.00 [-0.09,+0.09] P(>0)=0.50 | orchard_recall -0.91 [-2.29,+0.42] P(>0)=0.07 | orchard_f1 -0.91 [-1.82,-0.01] P(>0)=0.02 | macro_f1 -0.10 [-0.24,+0.01] P(>0)=0.04
+    early15/seed42 - paper/seed42: accuracy -0.01 [-0.08,+0.07] P(>0)=0.45 | orchard_recall +0.54 [-1.04,+2.22] P(>0)=0.72 | orchard_f1 -0.22 [-1.23,+0.74] P(>0)=0.34 | macro_f1 -0.02 [-0.14,+0.10] P(>0)=0.38
+    early15/seed1 - paper/seed1: accuracy -0.07 [-0.15,+0.01] P(>0)=0.05 | orchard_recall +0.91 [-0.48,+2.37] P(>0)=0.88 | orchard_f1 -0.52 [-1.42,+0.34] P(>0)=0.12 | macro_f1 -0.09 [-0.21,+0.02] P(>0)=0.06
+    early15/seed2 - paper/seed2: accuracy -0.03 [-0.11,+0.04] P(>0)=0.23 | orchard_recall -1.09 [-2.68,+0.54] P(>0)=0.09 | orchard_f1 -0.97 [-1.85,-0.02] P(>0)=0.02 | macro_f1 -0.12 [-0.23,-0.00] P(>0)=0.02
+    clearmask/seed42 - paper/seed42: accuracy -0.01 [-0.07,+0.05] P(>0)=0.32 | orchard_recall +0.18 [-0.86,+1.27] P(>0)=0.57 | orchard_f1 -0.10 [-0.84,+0.61] P(>0)=0.39 | macro_f1 -0.00 [-0.09,+0.09] P(>0)=0.49
+    clearmask/seed1 - paper/seed1: accuracy -0.04 [-0.11,+0.03] P(>0)=0.13 | orchard_recall -0.18 [-1.58,+1.09] P(>0)=0.36 | orchard_f1 -0.74 [-1.61,+0.15] P(>0)=0.05 | macro_f1 -0.10 [-0.22,+0.01] P(>0)=0.03
+    clearmask/seed2 - paper/seed2: accuracy -0.02 [-0.09,+0.06] P(>0)=0.32 | orchard_recall -0.91 [-1.97,+0.17] P(>0)=0.03 | orchard_f1 -0.07 [-0.79,+0.67] P(>0)=0.44 | macro_f1 -0.01 [-0.11,+0.09] P(>0)=0.43
+
+=== Rule: orchard_first ============================================================
+arm/seed               | naive (selected on frh04)   | cross-fitted, 95% block-bootstrap CI
+                       |    acc  orchR  orchP  |    acc CI               orchR CI               orchP orchF1  wheat macroF1
+paper/seed42           |  80.97  76.63   8.18  |  80.84 [79.94,81.73]  78.44 [73.66,83.24]   7.98  14.49  98.21   60.00
+paper/seed1            |  81.01  75.72   8.28  |  80.92 [80.02,81.81]  76.09 [71.40,81.00]   8.03  14.52  98.21   60.02
+paper/seed2            |  80.95  77.54   8.25  |  80.86 [79.98,81.76]  78.08 [73.34,82.88]   8.00  14.51  98.21   60.02
+mow_loose/seed42       |  80.97  76.99   8.21  |  80.86 [79.94,81.77]  76.45 [71.51,81.76]   7.71  14.02  98.24   59.98
+mow_loose/seed1        |  80.97  76.45   8.19  |  80.85 [79.95,81.77]  76.63 [71.72,81.98]   7.91  14.33  98.24   59.99
+mow_loose/seed2        |  80.69  79.89   7.30  |  80.86 [79.98,81.75]  78.26 [73.44,83.03]   7.68  13.99  98.22   59.99
+mow_strict/seed42      |  80.89  76.09   7.94  |  80.88 [79.98,81.78]  76.27 [71.11,81.75]   7.80  14.15  98.27   59.99
+mow_strict/seed1       |  80.99  75.36   8.05  |  80.88 [80.01,81.77]  75.72 [71.18,80.60]   7.84  14.21  98.22   59.98
+mow_strict/seed2       |  81.03  76.09   8.24  |  80.83 [79.92,81.72]  77.90 [73.10,82.85]   7.69  13.99  98.21   59.98
+late15/seed42          |  81.01  76.09   8.29  |  80.90 [80.01,81.77]  76.27 [71.48,81.25]   7.94  14.38  98.25   60.00
+late15/seed1           |  80.93  76.63   8.08  |  80.83 [79.94,81.73]  77.36 [72.84,82.33]   7.82  14.20  98.23   59.97
+late15/seed2           |  81.05  77.36   8.36  |  80.84 [79.95,81.72]  78.26 [73.73,83.01]   7.81  14.20  98.24   60.00
+early15/seed42         |  80.94  76.63   8.25  |  80.82 [79.91,81.73]  77.36 [72.61,82.40]   7.87  14.29  98.25   59.98
+early15/seed1          |  80.92  76.63   8.20  |  80.79 [79.89,81.70]  77.36 [72.35,82.50]   7.92  14.37  98.22   59.96
+early15/seed2          |  81.00  77.36   8.24  |  80.81 [79.90,81.73]  78.62 [73.97,83.42]   7.81  14.20  98.24   59.99
+clearmask/seed42       |  80.99  77.36   8.33  |  80.86 [79.94,81.76]  77.54 [72.74,82.44]   7.93  14.39  98.26   60.02
+clearmask/seed1        |  80.90  75.54   7.93  |  80.87 [79.97,81.77]  75.36 [70.42,80.70]   7.70  13.97  98.22   59.96
+clearmask/seed2        |  80.94  76.45   8.08  |  80.87 [79.97,81.79]  77.17 [72.48,82.25]   7.96  14.42  98.24   60.02
+  paper over 3 seeds (mean+/-sd): accuracy=80.87+/-0.04  orchard_recall=77.54+/-1.27  orchard_precision=8.00+/-0.02  macro_f1=60.01+/-0.01
+  mow_loose over 3 seeds (mean+/-sd): accuracy=80.86+/-0.00  orchard_recall=77.11+/-1.00  orchard_precision=7.77+/-0.12  macro_f1=59.99+/-0.01
+  mow_strict over 3 seeds (mean+/-sd): accuracy=80.86+/-0.03  orchard_recall=76.63+/-1.13  orchard_precision=7.77+/-0.08  macro_f1=59.98+/-0.01
+  late15 over 3 seeds (mean+/-sd): accuracy=80.85+/-0.04  orchard_recall=77.29+/-1.00  orchard_precision=7.85+/-0.07  macro_f1=59.99+/-0.02
+  early15 over 3 seeds (mean+/-sd): accuracy=80.81+/-0.02  orchard_recall=77.78+/-0.73  orchard_precision=7.87+/-0.06  macro_f1=59.98+/-0.02
+  clearmask over 3 seeds (mean+/-sd): accuracy=80.86+/-0.00  orchard_recall=76.69+/-1.16  orchard_precision=7.86+/-0.14  macro_f1=60.00+/-0.03
+  paper/seed42: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=2 b_m=0 x2; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x3
+  paper/seed1: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=1.5 b_m=0.25 x4; geo_mean m=1 b_o=2 b_m=0 x1
+  paper/seed2: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=1.5 b_m=0.25 x4; geo_mean m=1 b_o=2 b_m=0 x1
+  mow_loose/seed42: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x2; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x2
+  mow_loose/seed1: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x2; geo_mean m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x2
+  mow_loose/seed2: naive pick geo_mean m=1 b_o=2 b_m=0; fold picks geo_mean m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x3
+  mow_strict/seed42: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x3; geo_mean m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x1
+  mow_strict/seed1: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x3; geo_mean m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x1
+  mow_strict/seed2: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x1; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x2
+  late15/seed42: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=1.5 b_m=0.25 x3; geo_mean m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x1
+  late15/seed1: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x4; arith_xgb0.7 m=1 b_o=2 b_m=0 x1
+  late15/seed2: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x2; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x1
+  early15/seed42: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x2; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x2
+  early15/seed1: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=1.5 b_m=0.25 x3; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x1
+  early15/seed2: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=2 b_m=0 x1; arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x3
+  clearmask/seed42: naive pick geo_mean m=1 b_o=1.5 b_m=0.25; fold picks geo_mean m=1 b_o=1.5 b_m=0.25 x4; arith_xgb0.7 m=1 b_o=2 b_m=0 x1
+  clearmask/seed1: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x3; geo_mean m=1 b_o=2 b_m=0 x1; geo_mean m=1 b_o=1.5 b_m=0.25 x1
+  clearmask/seed2: naive pick arith_xgb0.7 m=1 b_o=1.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=1.5 b_m=0.25 x4; geo_mean m=1 b_o=2 b_m=0 x1
+  Paired differences (block bootstrap, same resamples):
+    mow_loose/seed42 - paper/seed42: accuracy +0.02 [-0.06,+0.09] P(>0)=0.71 | orchard_recall -1.99 [-3.50,-0.55] P(>0)=0.00 | orchard_f1 -0.47 [-0.81,-0.15] P(>0)=0.00 | macro_f1 -0.03 [-0.09,+0.03] P(>0)=0.14
+    mow_loose/seed1 - paper/seed1: accuracy -0.06 [-0.14,+0.02] P(>0)=0.06 | orchard_recall +0.54 [-1.07,+2.25] P(>0)=0.70 | orchard_f1 -0.19 [-0.50,+0.12] P(>0)=0.11 | macro_f1 -0.03 [-0.08,+0.03] P(>0)=0.16
+    mow_loose/seed2 - paper/seed2: accuracy +0.00 [-0.08,+0.08] P(>0)=0.51 | orchard_recall +0.18 [-1.00,+1.36] P(>0)=0.55 | orchard_f1 -0.52 [-0.84,-0.25] P(>0)=0.00 | macro_f1 -0.03 [-0.09,+0.02] P(>0)=0.13
+    mow_strict/seed42 - paper/seed42: accuracy +0.04 [-0.03,+0.10] P(>0)=0.84 | orchard_recall -2.17 [-4.01,-0.36] P(>0)=0.01 | orchard_f1 -0.34 [-0.69,+0.00] P(>0)=0.03 | macro_f1 -0.02 [-0.07,+0.04] P(>0)=0.24
+    mow_strict/seed1 - paper/seed1: accuracy -0.04 [-0.12,+0.04] P(>0)=0.17 | orchard_recall -0.36 [-1.29,+0.50] P(>0)=0.14 | orchard_f1 -0.31 [-0.54,-0.10] P(>0)=0.00 | macro_f1 -0.03 [-0.09,+0.02] P(>0)=0.09
+    mow_strict/seed2 - paper/seed2: accuracy -0.03 [-0.11,+0.05] P(>0)=0.20 | orchard_recall -0.18 [-1.46,+1.08] P(>0)=0.34 | orchard_f1 -0.52 [-0.80,-0.25] P(>0)=0.00 | macro_f1 -0.04 [-0.10,+0.01] P(>0)=0.07
+    late15/seed42 - paper/seed42: accuracy +0.06 [-0.03,+0.14] P(>0)=0.90 | orchard_recall -2.17 [-4.47,+0.00] P(>0)=0.02 | orchard_f1 -0.11 [-0.54,+0.25] P(>0)=0.29 | macro_f1 -0.01 [-0.08,+0.05] P(>0)=0.38
+    late15/seed1 - paper/seed1: accuracy -0.09 [-0.19,+0.01] P(>0)=0.03 | orchard_recall +1.27 [-0.38,+2.99] P(>0)=0.92 | orchard_f1 -0.32 [-0.70,+0.06] P(>0)=0.05 | macro_f1 -0.05 [-0.12,+0.02] P(>0)=0.07
+    late15/seed2 - paper/seed2: accuracy -0.02 [-0.11,+0.06] P(>0)=0.31 | orchard_recall +0.18 [-1.37,+1.71] P(>0)=0.56 | orchard_f1 -0.30 [-0.66,+0.04] P(>0)=0.04 | macro_f1 -0.02 [-0.09,+0.04] P(>0)=0.27
+    early15/seed42 - paper/seed42: accuracy -0.02 [-0.10,+0.06] P(>0)=0.32 | orchard_recall -1.09 [-2.77,+0.56] P(>0)=0.08 | orchard_f1 -0.19 [-0.56,+0.14] P(>0)=0.14 | macro_f1 -0.03 [-0.09,+0.03] P(>0)=0.14
+    early15/seed1 - paper/seed1: accuracy -0.13 [-0.21,-0.04] P(>0)=0.00 | orchard_recall +1.27 [-0.39,+3.05] P(>0)=0.91 | orchard_f1 -0.15 [-0.51,+0.19] P(>0)=0.20 | macro_f1 -0.06 [-0.12,-0.00] P(>0)=0.02
+    early15/seed2 - paper/seed2: accuracy -0.05 [-0.14,+0.04] P(>0)=0.15 | orchard_recall +0.54 [-0.98,+1.99] P(>0)=0.72 | orchard_f1 -0.30 [-0.64,+0.05] P(>0)=0.04 | macro_f1 -0.02 [-0.09,+0.04] P(>0)=0.23
+    clearmask/seed42 - paper/seed42: accuracy +0.02 [-0.07,+0.10] P(>0)=0.67 | orchard_recall -0.91 [-2.19,+0.58] P(>0)=0.09 | orchard_f1 -0.10 [-0.46,+0.26] P(>0)=0.29 | macro_f1 +0.01 [-0.05,+0.08] P(>0)=0.68
+    clearmask/seed1 - paper/seed1: accuracy -0.05 [-0.14,+0.03] P(>0)=0.12 | orchard_recall -0.72 [-1.96,+0.41] P(>0)=0.09 | orchard_f1 -0.56 [-0.83,-0.30] P(>0)=0.00 | macro_f1 -0.05 [-0.12,+0.00] P(>0)=0.03
+    clearmask/seed2 - paper/seed2: accuracy +0.01 [-0.07,+0.08] P(>0)=0.56 | orchard_recall -0.91 [-2.05,+0.21] P(>0)=0.04 | orchard_f1 -0.08 [-0.35,+0.19] P(>0)=0.26 | macro_f1 +0.00 [-0.06,+0.06] P(>0)=0.50
+
+=== Rule: closest_stretch ============================================================
+arm/seed               | naive (selected on frh04)   | cross-fitted, 95% block-bootstrap CI
+                       |    acc  orchR  orchP  |    acc CI               orchR CI               orchP orchF1  wheat macroF1
+paper/seed42           |  82.08  62.50  12.93  |  82.14 [81.30,82.97]  60.69 [55.75,65.58]  13.13  21.59  98.24   61.05
+paper/seed1            |  82.08  62.68  13.11  |  82.14 [81.31,82.99]  61.41 [56.51,66.27]  13.65  22.34  98.29   61.12
+paper/seed2            |  82.21  60.51  13.86  |  82.15 [81.29,83.00]  60.69 [55.58,65.65]  13.53  22.13  98.30   61.12
+mow_loose/seed42       |  82.21  61.23  13.78  |  82.21 [81.35,83.06]  61.23 [56.00,66.41]  13.78  22.50  98.32   61.17
+mow_loose/seed1        |  82.18  60.14  13.86  |  82.07 [81.22,82.91]  61.23 [56.15,66.27]  13.23  21.76  98.31   61.04
+mow_loose/seed2        |  82.31  60.69  13.79  |  82.25 [81.40,83.08]  61.23 [56.26,66.29]  13.47  22.08  98.24   61.14
+mow_strict/seed42      |  82.15  60.87  13.78  |  82.18 [81.32,83.02]  59.96 [54.65,65.02]  13.80  22.43  98.30   61.16
+mow_strict/seed1       |  82.04  61.96  12.67  |  82.08 [81.24,82.91]  61.78 [56.72,66.86]  12.91  21.36  98.31   61.00
+mow_strict/seed2       |  82.11  63.22  13.11  |  82.13 [81.26,82.98]  62.32 [57.47,67.00]  13.11  21.67  98.25   61.06
+late15/seed42          |  82.26  60.51  14.56  |  82.24 [81.39,83.06]  60.87 [55.83,66.04]  14.51  23.43  98.27   61.28
+late15/seed1           |  82.21  60.14  14.30  |  82.15 [81.30,82.99]  60.69 [55.58,65.40]  13.72  22.39  98.27   61.13
+late15/seed2           |  82.21  61.05  14.08  |  82.25 [81.40,83.07]  60.87 [56.18,65.67]  14.41  23.31  98.28   61.28
+early15/seed42         |  82.19  60.51  13.88  |  82.15 [81.28,82.99]  60.69 [55.36,65.78]  13.58  22.19  98.31   61.11
+early15/seed1          |  82.17  60.14  14.27  |  82.17 [81.30,83.00]  60.33 [55.13,65.47]  14.17  22.95  98.27   61.19
+early15/seed2          |  82.20  60.69  13.99  |  82.18 [81.32,83.03]  61.59 [56.41,66.96]  13.88  22.65  98.28   61.19
+clearmask/seed42       |  82.07  62.14  12.77  |  82.08 [81.21,82.93]  60.87 [55.59,66.14]  12.97  21.39  98.31   61.02
+clearmask/seed1        |  82.17  60.51  13.84  |  82.11 [81.25,82.96]  61.05 [56.21,65.76]  13.35  21.90  98.25   61.06
+clearmask/seed2        |  82.19  60.51  14.09  |  82.19 [81.32,83.05]  60.51 [55.58,65.42]  14.09  22.86  98.32   61.22
+  paper over 3 seeds (mean+/-sd): accuracy=82.15+/-0.01  orchard_recall=60.93+/-0.42  orchard_precision=13.44+/-0.28  macro_f1=61.10+/-0.04
+  mow_loose over 3 seeds (mean+/-sd): accuracy=82.18+/-0.10  orchard_recall=61.23+/-0.00  orchard_precision=13.49+/-0.28  macro_f1=61.12+/-0.07
+  mow_strict over 3 seeds (mean+/-sd): accuracy=82.13+/-0.05  orchard_recall=61.35+/-1.23  orchard_precision=13.27+/-0.46  macro_f1=61.07+/-0.08
+  late15 over 3 seeds (mean+/-sd): accuracy=82.21+/-0.05  orchard_recall=60.81+/-0.10  orchard_precision=14.22+/-0.43  macro_f1=61.23+/-0.09
+  early15 over 3 seeds (mean+/-sd): accuracy=82.17+/-0.02  orchard_recall=60.87+/-0.65  orchard_precision=13.88+/-0.30  macro_f1=61.17+/-0.04
+  clearmask over 3 seeds (mean+/-sd): accuracy=82.13+/-0.06  orchard_recall=60.81+/-0.28  orchard_precision=13.47+/-0.57  macro_f1=61.10+/-0.11
+  paper/seed42: naive pick geo_mean m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1; geo_mean m=1 b_o=0.5 b_m=0.25 x3; geo_mean m=1 b_o=0.5 b_m=0 x1
+  paper/seed1: naive pick geo_mean m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x3; geo_mean m=1 b_o=0.5 b_m=0.25 x2
+  paper/seed2: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x4; geo_mean m=1 b_o=0.5 b_m=0.25 x1
+  mow_loose/seed42: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x5
+  mow_loose/seed1: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x3; geo_mean m=1 b_o=0.5 b_m=0.25 x2
+  mow_loose/seed2: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks geo_mean m=1 b_o=0.5 b_m=0 x2; geo_mean m=1 b_o=0.5 b_m=0.25 x2; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1
+  mow_strict/seed42: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x3; geo_mean m=1 b_o=0.5 b_m=0 x2
+  mow_strict/seed1: naive pick geo_mean m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1; geo_mean m=1 b_o=0.5 b_m=0.25 x4
+  mow_strict/seed2: naive pick geo_mean m=1 b_o=0.5 b_m=0.25; fold picks geo_mean m=1 b_o=0.5 b_m=0.25 x4; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1
+  late15/seed42: naive pick geo_mean m=1 b_o=0.5 b_m=0; fold picks geo_mean m=1 b_o=0.5 b_m=0 x4; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1
+  late15/seed1: naive pick geo_mean m=1 b_o=0.5 b_m=0; fold picks geo_mean m=1 b_o=0.5 b_m=0 x3; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1; geo_mean m=1 b_o=0.5 b_m=0.25 x1
+  late15/seed2: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks geo_mean m=1 b_o=0.5 b_m=0 x3; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x2
+  early15/seed42: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x4; geo_mean m=1 b_o=0.5 b_m=0.25 x1
+  early15/seed1: naive pick geo_mean m=1 b_o=0.5 b_m=0; fold picks geo_mean m=1 b_o=0.5 b_m=0 x4; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1
+  early15/seed2: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x3; geo_mean m=1 b_o=0.5 b_m=0.25 x1; geo_mean m=1 b_o=0.5 b_m=0 x1
+  clearmask/seed42: naive pick geo_mean m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x2; geo_mean m=1 b_o=0.5 b_m=0.25 x3
+  clearmask/seed1: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks geo_mean m=1 b_o=0.5 b_m=0 x2; geo_mean m=1 b_o=0.5 b_m=0.25 x2; arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x1
+  clearmask/seed2: naive pick arith_xgb0.7 m=1 b_o=0.5 b_m=0.25; fold picks arith_xgb0.7 m=1 b_o=0.5 b_m=0.25 x5
+  Paired differences (block bootstrap, same resamples):
+    mow_loose/seed42 - paper/seed42: accuracy +0.07 [-0.01,+0.14] P(>0)=0.96 | orchard_recall +0.54 [-0.73,+2.03] P(>0)=0.73 | orchard_f1 +0.92 [+0.38,+1.50] P(>0)=1.00 | macro_f1 +0.12 [+0.05,+0.21] P(>0)=1.00
+    mow_loose/seed1 - paper/seed1: accuracy -0.07 [-0.13,-0.01] P(>0)=0.01 | orchard_recall -0.18 [-0.95,+0.66] P(>0)=0.24 | orchard_f1 -0.58 [-0.92,-0.23] P(>0)=0.00 | macro_f1 -0.08 [-0.14,-0.04] P(>0)=0.00
+    mow_loose/seed2 - paper/seed2: accuracy +0.10 [+0.02,+0.17] P(>0)=0.99 | orchard_recall +0.54 [-1.25,+2.27] P(>0)=0.71 | orchard_f1 -0.05 [-0.60,+0.49] P(>0)=0.43 | macro_f1 +0.03 [-0.05,+0.11] P(>0)=0.78
+    mow_strict/seed42 - paper/seed42: accuracy +0.03 [-0.03,+0.11] P(>0)=0.83 | orchard_recall -0.72 [-1.87,+0.40] P(>0)=0.08 | orchard_f1 +0.85 [+0.34,+1.35] P(>0)=1.00 | macro_f1 +0.11 [+0.04,+0.19] P(>0)=1.00
+    mow_strict/seed1 - paper/seed1: accuracy -0.06 [-0.12,+0.00] P(>0)=0.03 | orchard_recall +0.36 [-0.75,+1.50] P(>0)=0.67 | orchard_f1 -0.98 [-1.43,-0.56] P(>0)=0.00 | macro_f1 -0.12 [-0.19,-0.06] P(>0)=0.00
+    mow_strict/seed2 - paper/seed2: accuracy -0.02 [-0.10,+0.06] P(>0)=0.30 | orchard_recall +1.63 [+0.00,+3.43] P(>0)=0.96 | orchard_f1 -0.46 [-1.01,+0.11] P(>0)=0.06 | macro_f1 -0.06 [-0.14,+0.03] P(>0)=0.09
+    late15/seed42 - paper/seed42: accuracy +0.09 [+0.01,+0.18] P(>0)=0.98 | orchard_recall +0.18 [-1.49,+1.88] P(>0)=0.55 | orchard_f1 +1.85 [+1.15,+2.56] P(>0)=1.00 | macro_f1 +0.23 [+0.13,+0.34] P(>0)=1.00
+    late15/seed1 - paper/seed1: accuracy +0.01 [-0.08,+0.10] P(>0)=0.57 | orchard_recall -0.72 [-2.36,+0.80] P(>0)=0.15 | orchard_f1 +0.05 [-0.57,+0.66] P(>0)=0.56 | macro_f1 +0.00 [-0.08,+0.09] P(>0)=0.53
+    late15/seed2 - paper/seed2: accuracy +0.10 [+0.00,+0.19] P(>0)=0.98 | orchard_recall +0.18 [-1.54,+2.03] P(>0)=0.53 | orchard_f1 +1.18 [+0.60,+1.81] P(>0)=1.00 | macro_f1 +0.17 [+0.08,+0.27] P(>0)=1.00
+    early15/seed42 - paper/seed42: accuracy +0.00 [-0.07,+0.09] P(>0)=0.54 | orchard_recall +0.00 [-1.78,+1.58] P(>0)=0.46 | orchard_f1 +0.61 [-0.08,+1.29] P(>0)=0.96 | macro_f1 +0.06 [-0.02,+0.16] P(>0)=0.92
+    early15/seed1 - paper/seed1: accuracy +0.03 [-0.07,+0.12] P(>0)=0.72 | orchard_recall -1.09 [-2.71,+0.52] P(>0)=0.07 | orchard_f1 +0.61 [-0.04,+1.26] P(>0)=0.97 | macro_f1 +0.07 [-0.01,+0.17] P(>0)=0.97
+    early15/seed2 - paper/seed2: accuracy +0.03 [-0.05,+0.11] P(>0)=0.78 | orchard_recall +0.91 [-1.26,+3.22] P(>0)=0.79 | orchard_f1 +0.52 [-0.22,+1.35] P(>0)=0.91 | macro_f1 +0.07 [-0.03,+0.20] P(>0)=0.92
+    clearmask/seed42 - paper/seed42: accuracy -0.06 [-0.13,+0.00] P(>0)=0.03 | orchard_recall +0.18 [-1.61,+1.89] P(>0)=0.54 | orchard_f1 -0.20 [-0.85,+0.43] P(>0)=0.27 | macro_f1 -0.03 [-0.12,+0.04] P(>0)=0.21
+    clearmask/seed1 - paper/seed1: accuracy -0.03 [-0.13,+0.05] P(>0)=0.26 | orchard_recall -0.36 [-1.51,+0.74] P(>0)=0.21 | orchard_f1 -0.43 [-0.93,+0.02] P(>0)=0.03 | macro_f1 -0.06 [-0.14,+0.01] P(>0)=0.04
+    clearmask/seed2 - paper/seed2: accuracy +0.04 [-0.04,+0.12] P(>0)=0.85 | orchard_recall -0.18 [-1.47,+1.13] P(>0)=0.33 | orchard_f1 +0.73 [+0.26,+1.26] P(>0)=1.00 | macro_f1 +0.11 [+0.04,+0.19] P(>0)=1.00
+
+Per-class (cross-fitted, accuracy_first, paper/seed42):
+  class        support   prec recall     F1
+  barley          5981  95.93  97.43  96.67
+  wheat          17009  98.47  98.25  98.36
+  rapeseed        3244  97.55  98.06  97.80
+  corn           31361  98.77  98.10  98.44
+  sunflower          2   0.00   0.00   0.00
+  orchards         552  21.37  48.55  29.68
+  nuts              11   0.00   0.00   0.00
+  perm_meadow    26134  62.33  67.07  64.61
+  temp_meadow    38414  75.67  70.65  73.08
+
+Per-class (cross-fitted, orchard_first, paper/seed42):
+  class        support   prec recall     F1
+  barley          5981  95.81  97.44  96.62
+  wheat          17009  98.37  98.21  98.29
+  rapeseed        3244  97.28  98.03  97.65
+  corn           31361  98.72  98.08  98.40
+  sunflower          2   0.00   0.00   0.00
+  orchards         552   7.98  78.44  14.49
+  nuts              11   0.00   0.00   0.00
+  perm_meadow    26134  62.88  62.59  62.74
+  temp_meadow    38414  76.81  67.52  71.86
+
+Orchard average precision (threshold-free, from blended probabilities; no selection):
+  paper/seed42           geo_mean m=1=35.28  arith_xgb0.7 m=1=35.26
+  paper/seed1            geo_mean m=1=35.36  arith_xgb0.7 m=1=35.34
+  paper/seed2            geo_mean m=1=35.28  arith_xgb0.7 m=1=35.07
+  mow_loose/seed42       geo_mean m=1=35.32  arith_xgb0.7 m=1=35.18
+  mow_loose/seed1        geo_mean m=1=35.23  arith_xgb0.7 m=1=35.05
+  mow_loose/seed2        geo_mean m=1=35.00  arith_xgb0.7 m=1=34.78
+  mow_strict/seed42      geo_mean m=1=35.21  arith_xgb0.7 m=1=35.15
+  mow_strict/seed1       geo_mean m=1=35.15  arith_xgb0.7 m=1=35.02
+  mow_strict/seed2       geo_mean m=1=35.21  arith_xgb0.7 m=1=35.06
+  late15/seed42          geo_mean m=1=35.83  arith_xgb0.7 m=1=35.81
+  late15/seed1           geo_mean m=1=35.49  arith_xgb0.7 m=1=35.43
+  late15/seed2           geo_mean m=1=35.40  arith_xgb0.7 m=1=35.24
+  early15/seed42         geo_mean m=1=35.60  arith_xgb0.7 m=1=35.55
+  early15/seed1          geo_mean m=1=35.54  arith_xgb0.7 m=1=35.43
+  early15/seed2          geo_mean m=1=35.34  arith_xgb0.7 m=1=35.19
+  clearmask/seed42       geo_mean m=1=35.31  arith_xgb0.7 m=1=35.16
+  clearmask/seed1        geo_mean m=1=35.18  arith_xgb0.7 m=1=35.02
+  clearmask/seed2        geo_mean m=1=35.21  arith_xgb0.7 m=1=35.04

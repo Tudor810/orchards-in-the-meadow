@@ -1,0 +1,24 @@
+sample: 15,552 parcels (orchards 552, other 5,000, perm. meadows 5,000, temp. meadows 5,000)
+read 15,552 parcels in 97s
+recomputed base mask equals stored clear count for 100.00% of parcels
+
+Share of all dates (non-NaN rows) at each step, by class:
+class               dates   CLD=0  CLD<=0.1  edge>0.5  blue>=.12   spike   clear
+orchards           18,649    39.40%    39.59%     0.00%     0.08%     0.03%    39.48%
+perm. meadows     167,850    40.22%    40.57%     0.03%     0.06%     0.05%    40.42%
+temp. meadows     160,968    40.13%    40.58%     0.03%     0.08%     0.05%    40.42%
+other             162,167    39.45%    39.99%     0.05%     0.15%     0.02%    39.77%
+
+Clear dates per parcel under one-threshold changes (median [IQR]; total change vs paper setting):
+  base (paper)    | orchards 12 [10-17]  +0.0% | perm. meadows 12 [10-17]  +0.0% | temp. meadows 11 [10-17]  +0.0% | parcels with unchanged count 100.0%
+  max_cloud 0     | orchards 12 [10-17]  -0.5% | perm. meadows 12 [10-17]  -0.9% | temp. meadows 11 [10-16]  -1.1% | parcels with unchanged count  89.3%
+  max_cloud 0.05  | orchards 12 [10-17]  -0.3% | perm. meadows 12 [10-17]  -0.4% | temp. meadows 11 [10-16]  -0.4% | parcels with unchanged count  95.4%
+  max_cloud 0.2   | orchards 12 [10-17]  +0.4% | perm. meadows 12 [10-17]  +0.7% | temp. meadows 11 [10-17]  +0.7% | parcels with unchanged count  92.1%
+  max_cloud 0.3   | orchards 12 [10-17]  +0.8% | perm. meadows 12 [10-17]  +1.3% | temp. meadows 11 [10-17]  +1.2% | parcels with unchanged count  86.4%
+  max_blue 0.10   | orchards 12 [10-17]  -0.1% | perm. meadows 12 [10-17]  -0.1% | temp. meadows 11 [10-17]  -0.1% | parcels with unchanged count  99.2%
+  max_blue 0.15   | orchards 12 [10-17]  +0.0% | perm. meadows 12 [10-17]  +0.1% | temp. meadows 11 [10-17]  +0.1% | parcels with unchanged count  99.3%
+  no blue test    | orchards 12 [10-17]  +0.2% | perm. meadows 12 [10-17]  +0.1% | temp. meadows 11 [10-17]  +0.2% | parcels with unchanged count  97.9%
+  no edge test    | orchards 12 [10-17]  +0.0% | perm. meadows 12 [10-17]  +0.1% | temp. meadows 11 [10-17]  +0.1% | parcels with unchanged count  99.2%
+  spike off       | orchards 12 [10-17]  +0.1% | perm. meadows 12 [10-17]  +0.1% | temp. meadows 11 [10-17]  +0.1% | parcels with unchanged count  98.4%
+  spike 0.10      | orchards 12 [10-17]  -0.1% | perm. meadows 12 [10-17]  -0.2% | temp. meadows 11 [10-16]  -0.2% | parcels with unchanged count  97.6%
+  spike 0.20      | orchards 12 [10-17]  +0.1% | perm. meadows 12 [10-17]  +0.1% | temp. meadows 11 [10-17]  +0.1% | parcels with unchanged count  99.2%

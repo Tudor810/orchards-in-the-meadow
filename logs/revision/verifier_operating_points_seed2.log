@@ -1,0 +1,30 @@
+=== seed 2 (loaded in 1s); meta score AP 34.69
+Candidate-threshold sensitivity (tau = quantile of out-of-fold training orchard scores):
+cand. recall     tau frh04 cand.  share orch. in cand.     AP       AP diff [95% CI]    acc-first acc/P/R  acc>=81 P/R
+        0.80  0.0673       3,499   2.9%   368 (66.7%)  37.77   +3.09 [+1.60,+4.56]   82.91/43.6/36.1   8.3/74.3  (40s)
+        0.85  0.0374       5,156   4.2%   415 (75.2%)  38.43   +3.75 [+2.19,+5.24]   82.91/42.9/37.0   8.5/74.8  (78s)
+        0.90  0.0177       7,951   6.5%   470 (85.1%)  39.02   +4.34 [+2.65,+6.11]   82.92/46.4/37.5   8.5/76.4  (121s)
+        0.95  0.0057      13,700  11.2%   505 (91.5%)  38.23   +3.54 [+1.98,+5.24]   82.93/47.0/36.4   8.5/74.3  (182s)
+
+Decision-threshold sensitivity: precision at fixed orchard recall (threshold-free)
+score            P@30%R P@36%R P@50%R P@60%R P@75%R
+meta score         45.48   35.73   20.34   13.87    8.25
+meta + verifier    55.89   47.84   26.62   19.66    9.18
+
+Cross-fitted operating points (frozen design, candidate recall 0.90), 95% CIs over 2000 block resamples:
+  meta score | accuracy-first            accuracy 82.85 [81.98,83.68]  orch precision 34.90 [28.45,41.89]  orch recall 36.23 [30.24,42.21]  orch f1 35.56 [29.99,41.13] | TP 200 FP 373 FN 352
+  meta score | acc>=81 max orchard       accuracy 81.02 [80.15,81.90]  orch precision 8.29 [7.09,9.61]  orch recall 74.28 [69.28,78.98]  orch f1 14.92 [12.91,17.04] | TP 410 FP 4535 FN 142
+  meta + verifier | accuracy-first       accuracy 82.92 [82.07,83.74]  orch precision 46.41 [38.75,54.80]  orch recall 37.50 [31.37,43.67]  orch f1 41.48 [35.23,47.42] | TP 207 FP 239 FN 345
+  meta + verifier | acc>=81 max orchard  accuracy 81.00 [80.11,81.91]  orch precision 8.49 [7.22,9.91]  orch recall 76.45 [72.47,80.10]  orch f1 15.29 [13.16,17.57] | TP 422 FP 4547 FN 130
+Paired differences, verifier - meta score:
+  accuracy-first       accuracy +0.08 [+0.05,+0.10]  orch precision +11.52 [+8.48,+14.85]  orch recall +1.28 [-1.13,+3.97]  orch f1 +5.93 [+3.46,+8.57]
+  acc>=81 max orchard  accuracy -0.01 [-0.08,+0.06]  orch precision +0.21 [-0.14,+0.59]  orch recall +2.17 [-0.64,+4.94]  orch f1 +0.38 [-0.24,+1.04]
+Point differences: accuracy-first: accuracy +0.08, orch precision +11.51, orch recall +1.27, orch f1 +5.93; acc>=81 max orchard: accuracy -0.01, orch precision +0.20, orch recall +2.17, orch f1 +0.37
+
+Accuracy-first rule, orchard-recall floor (fixed in advance at 35%):
+  floor 30.0%: meta acc 82.90 P 43.6 R 31.3 | verifier acc 82.94 P 52.2 R 31.7
+  floor 35.0%: meta acc 82.85 P 34.9 R 36.2 | verifier acc 82.92 P 46.4 R 37.5
+  floor 40.0%: meta acc 82.78 P 29.1 R 39.9 | verifier acc 82.90 P 40.0 R 41.3
+  floor 45.0%: meta acc 82.70 P 24.7 R 45.8 | verifier acc 82.82 P 32.4 R 45.8
+  floor 50.0%: meta acc 82.54 P 19.3 R 50.4 | verifier acc 82.71 P 26.2 R 51.1
+(264s)

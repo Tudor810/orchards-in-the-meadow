@@ -1,0 +1,43 @@
+frh04 0 (0s)
+frh02 0 (0s)
+frh03 0 (0s)
+frh01 0 (0s)
+frh04 50,000 (240s)
+frh02 50,000 (242s)
+frh01 50,000 (242s)
+frh03 50,000 (242s)
+frh04 100,000 (475s)
+frh02 100,000 (478s)
+frh03 100,000 (478s)
+frh01 100,000 (478s)
+frh03 150,000 (683s)
+frh01 150,000 (683s)
+train: paper features reproduced exactly
+train mow_loose: parcels changed, % mow_drops 31
+train mow_strict: parcels changed, % mow_drops 20
+train late15: parcels changed, % ndvi_winter_mean 57, ndvi_spring_mean 69, ndvi_summer_mean 58, ndvi_autumn_mean 54, ndvi_winter_min 21, ndvi_summer_minus_winter 80, mow_drops 12, max_ndvi_drop 37, ndre_spring_mean 69, ndre_summer_mean 58, ndmi_spring_mean 69, ndmi_summer_mean 58
+train early15: parcels changed, % ndvi_winter_mean 50, ndvi_spring_mean 76, ndvi_summer_mean 83, ndvi_autumn_mean 54, ndvi_winter_min 26, ndvi_summer_minus_winter 87, mow_drops 0, max_ndvi_drop 2, ndre_spring_mean 76, ndre_summer_mean 83, ndmi_spring_mean 76, ndmi_summer_mean 83
+train clearmask: parcels changed, % ndvi_winter_mean 5, ndvi_spring_mean 5, ndvi_summer_mean 9, ndvi_autumn_mean 9, ndvi_winter_min 3, ndvi_std 23, ndvi_summer_minus_winter 12, mow_drops 3, max_ndvi_drop 5, ndre_spring_mean 5, ndre_summer_mean 9, ndmi_spring_mean 5, ndmi_summer_mean 9, n_clear_obs 23
+eval: paper features reproduced exactly
+eval mow_loose: parcels changed, % mow_drops 29
+eval mow_strict: parcels changed, % mow_drops 23
+eval late15: parcels changed, % ndvi_winter_mean 88, ndvi_spring_mean 71, ndvi_summer_mean 57, ndvi_autumn_mean 85, ndvi_winter_min 53, ndvi_summer_minus_winter 91, mow_drops 14, max_ndvi_drop 40, ndre_spring_mean 71, ndre_summer_mean 57, ndmi_spring_mean 71, ndmi_summer_mean 57
+eval early15: parcels changed, % ndvi_winter_mean 77, ndvi_spring_mean 55, ndvi_summer_mean 66, ndvi_autumn_mean 86, ndvi_winter_min 41, ndvi_summer_minus_winter 97, mow_drops 0, max_ndvi_drop 1, ndre_spring_mean 55, ndre_summer_mean 66, ndmi_spring_mean 55, ndmi_summer_mean 66
+eval clearmask: parcels changed, % ndvi_winter_mean 3, ndvi_spring_mean 5, ndvi_summer_mean 7, ndvi_autumn_mean 5, ndvi_winter_min 1, ndvi_std 17, ndvi_summer_minus_winter 9, mow_drops 2, max_ndvi_drop 4, ndre_spring_mean 5, ndre_summer_mean 7, ndmi_spring_mean 5, ndmi_summer_mean 7, n_clear_obs 17
+FEATURES FINISHED
+DONE mow_loose seed 42 (645s)
+DONE mow_strict seed 42 (609s)
+DONE late15 seed 42 (595s)
+DONE early15 seed 42 (593s)
+DONE clearmask seed 42 (610s)
+DONE mow_loose seed 1 (697s)
+DONE mow_strict seed 1 (663s)
+DONE late15 seed 1 (653s)
+DONE early15 seed 1 (658s)
+DONE clearmask seed 1 (711s)
+DONE mow_loose seed 2 (706s)
+DONE mow_strict seed 2 (669s)
+DONE late15 seed 2 (640s)
+DONE early15 seed 2 (596s)
+DONE clearmask seed 2 (691s)
+TRAIN FINISHED

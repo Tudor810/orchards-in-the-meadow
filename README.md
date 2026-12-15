@@ -7,8 +7,8 @@ The final system (design frozen on 2026-10-09, see `FROZEN_DESIGN.md`) is a **la
 meta-classifier** (XGBoost + CatBoost) over phenology features, parcel metadata, pretrained
 L1C networks and an MSResNet trained on L2A, followed by a **two-stage orchard verifier**.
 The **4-tier DMOE expert hierarchy** the project started from is kept as code and as an
-ablation; its outputs are not part of the final design. A pre-registered four-region
-rotation (see Results) confirms the phenology and L2A-network gains in every region; the
+ablation; its outputs are not part of the final design. A rotation over all four regions, with
+its checks fixed before it was run (see Results), confirms the phenology and L2A-network gains in every region; the
 verifier helps in three of the four regions and is neutral in frh03.
 
 ## Problem
@@ -174,12 +174,16 @@ scripts lives in `src/agricultureai`.
 | `recall_at_accuracy_floor.py` | Cross-fitted orchard recall at an accuracy floor (default 81%) and orchard AP, paired |
 | `ablate_meta_layouts.py` | Feature-layout ablation |
 
-**`scripts/rotation/`**: pre-registered region rotation
+**`scripts/rotation/`**: region rotation, with its checks fixed before it was run
 
 | Script | Purpose |
 | --- | --- |
 | `region_rotation.py` | Four-region rotation of the frozen design (`prep` / `meta` / `oof` / `verify`) |
 | `diagnose_rotation_verifier.py` | Post-hoc verifier variants (candidate share, feature groups) |
+
+**`scripts/revision/`**: post-hoc analyses added in the first revision of the paper (intervals and counts,
+sensitivity checks, stacking controls, one stage vs two stages). Each script's header says what it does and
+how to run it; [`logs/README.md`](logs/README.md) maps their logs to the supplementary tables.
 
 ## Results (frh04, held out)
 
@@ -290,7 +294,7 @@ What moved the numbers (paired block bootstrap, out-of-sample selection, seeds 4
   37.5% recall at 30.7% precision instead of 48.7% at 21.7%; orchard F1 +3.0 to +4.5).
   In-sample training features do not inflate the reported results.
 
-### Region rotation (pre-registered)
+### Region rotation
 
 Every design choice above was made on frh04, so the design was frozen and four checks
 written down (`FROZEN_DESIGN.md`) before rotating the test region over all four regions. The
@@ -549,7 +553,7 @@ done
 # --pair final:<arm>, and scripts/meta/paired_ap_ci.py artifacts/pruned_proba_cache_noexpens artifacts/pruned_proba_cache_<arm>
 ```
 
-Region rotation (design and checks pre-registered in `FROZEN_DESIGN.md`):
+Region rotation (design and checks fixed beforehand in `FROZEN_DESIGN.md`):
 `artifacts/rotation/run_rotation.sh` runs `scripts/rotation/region_rotation.py` (`prep`, then `meta`,
 `oof` and `verify` per test region) and `evaluate_meta_protocol.py` on each region's spatial
 folds; `meta` and `oof` skip outputs that already exist. The orchard-AP intervals for checks
@@ -597,7 +601,7 @@ On Windows, if not installed editable, set `$env:PYTHONPATH = "src"` before runn
 ├── tests/
 ├── paper/                 # paper (.docx), its figures and the scripts that draw them
 ├── logs/                 # the logs behind every number in the paper (index: logs/README.md)
-├── FROZEN_DESIGN.md       # pre-registered final design, checks and results
+├── FROZEN_DESIGN.md       # final design and checks, fixed before the rotation, and results
 ├── CITATION.cff           # citation metadata (GitHub's "Cite this repository")
 └── artifacts/             # checkpoints, caches, logs (gitignored)
 ```

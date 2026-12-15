@@ -1,0 +1,3 @@
+seed 42: AP pruned_proba_cache_phenomsclear=34.63 pruned_proba_cache_phenomsclearnoexp=33.84 diff=+0.79 [+0.30,+1.32]
+seed  1: AP pruned_proba_cache_phenomsclear=34.25 pruned_proba_cache_phenomsclearnoexp=33.86 diff=+0.38 [-0.03,+0.77]
+seed  2: AP pruned_proba_cache_phenomsclear=34.57 pruned_proba_cache_phenomsclearnoexp=34.23 diff=+0.34 [-0.25,+0.87]

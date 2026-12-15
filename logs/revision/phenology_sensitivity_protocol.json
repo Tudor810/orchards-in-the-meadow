@@ -1,0 +1,4661 @@
+{
+  "created": "2026-12-15T15:58:03",
+  "eval_cache": "D:\\Proiecte\\AgricultureAi\\artifacts\\cached_logits_eval.pt",
+  "folds": {
+    "region": "frh04",
+    "block_m": 10000.0,
+    "n_folds": 5,
+    "seed": 0
+  },
+  "n_boot": 2000,
+  "arms": {
+    "paper": [
+      "artifacts\\pruned_proba_cache_noexpens",
+      "artifacts\\pruned_proba_cache_noexpens_seed1",
+      "artifacts\\pruned_proba_cache_noexpens_seed2"
+    ],
+    "mow_loose": [
+      "artifacts\\phenology_sensitivity\\proba_mow_loose",
+      "artifacts\\phenology_sensitivity\\proba_mow_loose_seed1",
+      "artifacts\\phenology_sensitivity\\proba_mow_loose_seed2"
+    ],
+    "mow_strict": [
+      "artifacts\\phenology_sensitivity\\proba_mow_strict",
+      "artifacts\\phenology_sensitivity\\proba_mow_strict_seed1",
+      "artifacts\\phenology_sensitivity\\proba_mow_strict_seed2"
+    ],
+    "late15": [
+      "artifacts\\phenology_sensitivity\\proba_late15",
+      "artifacts\\phenology_sensitivity\\proba_late15_seed1",
+      "artifacts\\phenology_sensitivity\\proba_late15_seed2"
+    ],
+    "early15": [
+      "artifacts\\phenology_sensitivity\\proba_early15",
+      "artifacts\\phenology_sensitivity\\proba_early15_seed1",
+      "artifacts\\phenology_sensitivity\\proba_early15_seed2"
+    ],
+    "clearmask": [
+      "artifacts\\phenology_sensitivity\\proba_clearmask",
+      "artifacts\\phenology_sensitivity\\proba_clearmask_seed1",
+      "artifacts\\phenology_sensitivity\\proba_clearmask_seed2"
+    ]
+  },
+  "orchard_ap": {
+    "paper/seed42": {
+      "geo_mean m=1": 35.27846968912422,
+      "arith_xgb0.7 m=1": 35.257668695412356
+    },
+    "paper/seed1": {
+      "geo_mean m=1": 35.360862251133476,
+      "arith_xgb0.7 m=1": 35.34142635568937
+    },
+    "paper/seed2": {
+      "geo_mean m=1": 35.28085147002394,
+      "arith_xgb0.7 m=1": 35.071219207821066
+    },
+    "mow_loose/seed42": {
+      "geo_mean m=1": 35.323208419293564,
+      "arith_xgb0.7 m=1": 35.17550876256811
+    },
+    "mow_loose/seed1": {
+      "geo_mean m=1": 35.233535321924336,
+      "arith_xgb0.7 m=1": 35.052671479285294
+    },
+    "mow_loose/seed2": {
+      "geo_mean m=1": 35.00407431807995,
+      "arith_xgb0.7 m=1": 34.779320851476896
+    },
+    "mow_strict/seed42": {
+      "geo_mean m=1": 35.20606556376866,
+      "arith_xgb0.7 m=1": 35.152684016098306
+    },
+    "mow_strict/seed1": {
+      "geo_mean m=1": 35.1456369688564,
+      "arith_xgb0.7 m=1": 35.02368148853749
+    },
+    "mow_strict/seed2": {
+      "geo_mean m=1": 35.21102918825532,
+      "arith_xgb0.7 m=1": 35.06496432880197
+    },
+    "late15/seed42": {
+      "geo_mean m=1": 35.83303828456452,
+      "arith_xgb0.7 m=1": 35.80843600373238
+    },
+    "late15/seed1": {
+      "geo_mean m=1": 35.48976196904169,
+      "arith_xgb0.7 m=1": 35.432389940625015
+    },
+    "late15/seed2": {
+      "geo_mean m=1": 35.40273720590722,
+      "arith_xgb0.7 m=1": 35.24390208398655
+    },
+    "early15/seed42": {
+      "geo_mean m=1": 35.60117910776831,
+      "arith_xgb0.7 m=1": 35.549075734450255
+    },
+    "early15/seed1": {
+      "geo_mean m=1": 35.53925529405423,
+      "arith_xgb0.7 m=1": 35.432335163057665
+    },
+    "early15/seed2": {
+      "geo_mean m=1": 35.335164040176444,
+      "arith_xgb0.7 m=1": 35.19376364044117
+    },
+    "clearmask/seed42": {
+      "geo_mean m=1": 35.30713345715865,
+      "arith_xgb0.7 m=1": 35.15981363202824
+    },
+    "clearmask/seed1": {
+      "geo_mean m=1": 35.17638588287209,
+      "arith_xgb0.7 m=1": 35.01855874578124
+    },
+    "clearmask/seed2": {
+      "geo_mean m=1": 35.2129148877254,
+      "arith_xgb0.7 m=1": 35.041066113712574
+    }
+  },
+  "rules": {
+    "accuracy_first": {
+      "paper/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.65312775043192,
+          "orchard_recall": 48.55072463768116,
+          "orchard_precision": 21.371610845295056,
+          "orchard_f1": 29.67884828349944,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 64.23431850805524,
+          "macro_f1": 62.07104014294793
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.65312775043192,
+          "orchard_recall": 48.55072463768116,
+          "orchard_precision": 21.371610845295056,
+          "orchard_f1": 29.67884828349944,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 64.23431850805524,
+          "macro_f1": 62.07104014294793
+        },
+        "ci95": {
+          "accuracy": [
+            81.79837283225186,
+            83.4634171016046
+          ],
+          "orchard_recall": [
+            42.9846554335479,
+            54.12309137890533
+          ],
+          "orchard_precision": [
+            17.363189021589346,
+            25.91738762692262
+          ],
+          "orchard_f1": [
+            25.078843575287575,
+            34.479693499523194
+          ],
+          "wheat_recall": [
+            97.92076329270259,
+            98.54373427825182
+          ],
+          "macro_f1": [
+            61.570077062419585,
+            70.35499544251125
+          ]
+        }
+      },
+      "paper/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.6824656909085,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.76759410801964,
+          "orchard_f1": 29.988726042841034,
+          "wheat_recall": 98.25386560056441,
+          "macro_recall": 64.19246599883404,
+          "macro_f1": 62.114563772140706
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.6824656909085,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.76759410801964,
+          "orchard_f1": 29.988726042841034,
+          "wheat_recall": 98.25386560056441,
+          "macro_recall": 64.19246599883404,
+          "macro_f1": 62.114563772140706
+        },
+        "ci95": {
+          "accuracy": [
+            81.86361274088539,
+            83.47803356766379
+          ],
+          "orchard_recall": [
+            42.74963400993519,
+            53.790833177882874
+          ],
+          "orchard_precision": [
+            17.817861848296634,
+            26.21735486555845
+          ],
+          "orchard_f1": [
+            25.400442857027958,
+            34.64054481982412
+          ],
+          "wheat_recall": [
+            97.92649582980185,
+            98.54023006431906
+          ],
+          "macro_f1": [
+            61.60409487082009,
+            70.39588383278313
+          ]
+        }
+      },
+      "paper/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.68817029044561,
+          "orchard_recall": 49.275362318840585,
+          "orchard_precision": 22.02429149797571,
+          "orchard_f1": 30.442081701175155,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 64.3222683365935,
+          "macro_f1": 62.16820434356691
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.68817029044561,
+          "orchard_recall": 49.275362318840585,
+          "orchard_precision": 22.02429149797571,
+          "orchard_f1": 30.442081701175155,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 64.3222683365935,
+          "macro_f1": 62.16820434356691
+        },
+        "ci95": {
+          "accuracy": [
+            81.83263341885984,
+            83.5023481196787
+          ],
+          "orchard_recall": [
+            44.09083230958231,
+            54.45783499446289
+          ],
+          "orchard_precision": [
+            18.220780385324865,
+            26.38236332048427
+          ],
+          "orchard_f1": [
+            26.1440325475323,
+            34.91193573392365
+          ],
+          "wheat_recall": [
+            97.95168688815258,
+            98.55552022970996
+          ],
+          "macro_f1": [
+            61.67542946061186,
+            70.43297865305435
+          ]
+        }
+      },
+      "mow_loose/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.69550477556476,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 20.974076983503533,
+          "orchard_f1": 29.260273972602736,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.22756269336392,
+          "macro_f1": 62.038616488648614
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.69550477556476,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 20.974076983503533,
+          "orchard_f1": 29.260273972602736,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.22756269336392,
+          "macro_f1": 62.038616488648614
+        },
+        "ci95": {
+          "accuracy": [
+            81.85554895120136,
+            83.50407722827113
+          ],
+          "orchard_recall": [
+            42.73568998268731,
+            53.989146567717995
+          ],
+          "orchard_precision": [
+            17.154853079878635,
+            25.224092240457473
+          ],
+          "orchard_f1": [
+            24.741091795463984,
+            33.879642833216884
+          ],
+          "wheat_recall": [
+            97.9292135135589,
+            98.56030385149086
+          ],
+          "macro_f1": [
+            61.54599888187095,
+            70.30319779440168
+          ]
+        }
+      },
+      "mow_loose/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.66698177787919,
+          "orchard_recall": 48.55072463768116,
+          "orchard_precision": 21.303656597774246,
+          "orchard_f1": 29.61325966850829,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 64.22539413475641,
+          "macro_f1": 62.07112208144784
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.66698177787919,
+          "orchard_recall": 48.55072463768116,
+          "orchard_precision": 21.303656597774246,
+          "orchard_f1": 29.61325966850829,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 64.22539413475641,
+          "macro_f1": 62.07112208144784
+        },
+        "ci95": {
+          "accuracy": [
+            81.84638725798989,
+            83.46178565848251
+          ],
+          "orchard_recall": [
+            43.12236557093932,
+            53.975713852246955
+          ],
+          "orchard_precision": [
+            17.575746706664926,
+            25.487612155749066
+          ],
+          "orchard_f1": [
+            25.295800573621957,
+            34.02365813699485
+          ],
+          "wheat_recall": [
+            97.95355920049954,
+            98.55917341331221
+          ],
+          "macro_f1": [
+            61.60140007925671,
+            70.31911330744096
+          ]
+        }
+      },
+      "mow_loose/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.78922319653161,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.233974358974358,
+          "orchard_f1": 29.44444444444444,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 64.21471457707591,
+          "macro_f1": 62.09941846770691
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.78922319653161,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.233974358974358,
+          "orchard_f1": 29.44444444444444,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 64.21471457707591,
+          "macro_f1": 62.09941846770691
+        },
+        "ci95": {
+          "accuracy": [
+            81.95768652995751,
+            83.58262734187294
+          ],
+          "orchard_recall": [
+            42.64021296907504,
+            53.52138855437457
+          ],
+          "orchard_precision": [
+            17.51745909472083,
+            25.549738675958185
+          ],
+          "orchard_f1": [
+            25.16630703290589,
+            33.7834438780531
+          ],
+          "wheat_recall": [
+            97.94743641165132,
+            98.55744864991291
+          ],
+          "macro_f1": [
+            61.631629869639426,
+            70.34719295577199
+          ]
+        }
+      },
+      "mow_strict/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.61075072529908,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.12236944660951,
+          "orchard_f1": 29.536784741144416,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.28294679642828,
+          "macro_f1": 62.04124832600879
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.61075072529908,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.12236944660951,
+          "orchard_f1": 29.536784741144416,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.28294679642828,
+          "macro_f1": 62.04124832600879
+        },
+        "ci95": {
+          "accuracy": [
+            81.77176499791824,
+            83.42680613636871
+          ],
+          "orchard_recall": [
+            43.60676144556597,
+            54.65517241379311
+          ],
+          "orchard_precision": [
+            17.266971455150806,
+            25.35278711374391
+          ],
+          "orchard_f1": [
+            25.05639502911291,
+            34.15790702004036
+          ],
+          "wheat_recall": [
+            97.93963966342267,
+            98.56026653871528
+          ],
+          "macro_f1": [
+            61.56676149445946,
+            70.30148626492722
+          ]
+        }
+      },
+      "mow_strict/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.70039443231086,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.69657422512235,
+          "orchard_f1": 29.92125984251968,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.19990786766743,
+          "macro_f1": 62.11776890128854
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.70039443231086,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.69657422512235,
+          "orchard_f1": 29.92125984251968,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.19990786766743,
+          "macro_f1": 62.11776890128854
+        },
+        "ci95": {
+          "accuracy": [
+            81.88525176113826,
+            83.49911887961632
+          ],
+          "orchard_recall": [
+            42.94220735069139,
+            53.33397312859885
+          ],
+          "orchard_precision": [
+            17.791785247718614,
+            26.014163117821656
+          ],
+          "orchard_f1": [
+            25.435325206648322,
+            34.57219813096679
+          ],
+          "wheat_recall": [
+            97.94216453644071,
+            98.55551411935517
+          ],
+          "macro_f1": [
+            61.63400022248089,
+            70.3807281282789
+          ]
+        }
+      },
+      "mow_strict/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.71017374580305,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 21.849427168576106,
+          "orchard_f1": 30.101465614430666,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.23083016912949,
+          "macro_f1": 62.13934010743486
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.71017374580305,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 21.849427168576106,
+          "orchard_f1": 30.101465614430666,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.23083016912949,
+          "macro_f1": 62.13934010743486
+        },
+        "ci95": {
+          "accuracy": [
+            81.85943792882723,
+            83.53202755159353
+          ],
+          "orchard_recall": [
+            42.99489043620726,
+            53.61930602373258
+          ],
+          "orchard_precision": [
+            18.031177052237638,
+            26.210895361380796
+          ],
+          "orchard_f1": [
+            25.74569723068807,
+            34.65237389498974
+          ],
+          "wheat_recall": [
+            97.9330427353716,
+            98.5483080676507
+          ],
+          "macro_f1": [
+            61.658832616229034,
+            70.41144601479965
+          ]
+        }
+      },
+      "late15/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.65801740717802,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.388216303470543,
+          "orchard_f1": 29.592406476828586,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 64.14887498678627,
+          "macro_f1": 62.04190096327472
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.65801740717802,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.388216303470543,
+          "orchard_f1": 29.592406476828586,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 64.14887498678627,
+          "macro_f1": 62.04190096327472
+        },
+        "ci95": {
+          "accuracy": [
+            81.83082615303402,
+            83.43045835719161
+          ],
+          "orchard_recall": [
+            42.689213267543856,
+            53.11402055021544
+          ],
+          "orchard_precision": [
+            17.669438314799223,
+            25.476284883026786
+          ],
+          "orchard_f1": [
+            25.34452749857881,
+            33.866986188414764
+          ],
+          "wheat_recall": [
+            97.8977688231114,
+            98.51888539668248
+          ],
+          "macro_f1": [
+            61.585821142783175,
+            70.27840499489724
+          ]
+        }
+      },
+      "late15/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.66861166346122,
+          "orchard_recall": 48.731884057971016,
+          "orchard_precision": 21.248025276461295,
+          "orchard_f1": 29.592959295929592,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.21623838537262,
+          "macro_f1": 62.0559117004707
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.66861166346122,
+          "orchard_recall": 48.731884057971016,
+          "orchard_precision": 21.248025276461295,
+          "orchard_f1": 29.592959295929592,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 64.21623838537262,
+          "macro_f1": 62.0559117004707
+        },
+        "ci95": {
+          "accuracy": [
+            81.83524059537245,
+            83.46466874391747
+          ],
+          "orchard_recall": [
+            43.80153638227801,
+            53.73162975907411
+          ],
+          "orchard_precision": [
+            17.601658324121058,
+            25.414957006363288
+          ],
+          "orchard_f1": [
+            25.308854086276412,
+            33.9685932366709
+          ],
+          "wheat_recall": [
+            97.93677827658674,
+            98.54229834399261
+          ],
+          "macro_f1": [
+            61.60657029708233,
+            70.31639782938768
+          ]
+        }
+      },
+      "late15/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.68817029044561,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 21.25796178343949,
+          "orchard_f1": 29.5353982300885,
+          "wheat_recall": 98.30677876418366,
+          "macro_recall": 64.20929470421761,
+          "macro_f1": 62.06502967938244
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.68817029044561,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 21.25796178343949,
+          "orchard_f1": 29.5353982300885,
+          "wheat_recall": 98.30677876418366,
+          "macro_recall": 64.20929470421761,
+          "macro_f1": 62.06502967938244
+        },
+        "ci95": {
+          "accuracy": [
+            81.83918561764285,
+            83.49031726668127
+          ],
+          "orchard_recall": [
+            43.28988176003101,
+            53.64031398934679
+          ],
+          "orchard_precision": [
+            17.516304424553876,
+            25.43421948616019
+          ],
+          "orchard_f1": [
+            25.263986628821925,
+            33.88600343217966
+          ],
+          "wheat_recall": [
+            97.99375224554535,
+            98.58882472958875
+          ],
+          "macro_f1": [
+            61.588729019398045,
+            70.29233802683264
+          ]
+        }
+      },
+      "early15/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.64660820810379,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.040372670807454,
+          "orchard_f1": 29.456521739130437,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 64.29704613220356,
+          "macro_f1": 62.05117544682963
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.64660820810379,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.040372670807454,
+          "orchard_f1": 29.456521739130437,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 64.29704613220356,
+          "macro_f1": 62.05117544682963
+        },
+        "ci95": {
+          "accuracy": [
+            81.8127675696464,
+            83.45353808106914
+          ],
+          "orchard_recall": [
+            43.84160117302053,
+            54.500347222222224
+          ],
+          "orchard_precision": [
+            17.243414166085138,
+            25.33098657919882
+          ],
+          "orchard_f1": [
+            25.0421715047361,
+            34.16235497351545
+          ],
+          "wheat_recall": [
+            97.95030497849804,
+            98.56866036713622
+          ],
+          "macro_f1": [
+            61.568920838266976,
+            70.31791261153961
+          ]
+        }
+      },
+      "early15/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.6164553248362,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.056721056721056,
+          "orchard_f1": 29.47253942359978,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.25007622363665,
+          "macro_f1": 62.02678572728006
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.6164553248362,
+          "orchard_recall": 49.094202898550726,
+          "orchard_precision": 21.056721056721056,
+          "orchard_f1": 29.47253942359978,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 64.25007622363665,
+          "macro_f1": 62.02678572728006
+        },
+        "ci95": {
+          "accuracy": [
+            81.78293739832712,
+            83.41871477685645
+          ],
+          "orchard_recall": [
+            43.916002040248536,
+            54.45799919807537
+          ],
+          "orchard_precision": [
+            17.32057908224007,
+            25.381916920938615
+          ],
+          "orchard_f1": [
+            25.102146604872356,
+            34.14178798683101
+          ],
+          "wheat_recall": [
+            97.93095783039907,
+            98.56144250816045
+          ],
+          "macro_f1": [
+            61.53938922638349,
+            70.29304085855381
+          ]
+        }
+      },
+      "early15/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.65801740717802,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.22905027932961,
+          "orchard_f1": 29.47368421052631,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 64.17996209509924,
+          "macro_f1": 62.052474020263034
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.65801740717802,
+          "orchard_recall": 48.188405797101446,
+          "orchard_precision": 21.22905027932961,
+          "orchard_f1": 29.47368421052631,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 64.17996209509924,
+          "macro_f1": 62.052474020263034
+        },
+        "ci95": {
+          "accuracy": [
+            81.81020780182804,
+            83.48782877001557
+          ],
+          "orchard_recall": [
+            42.601980361245914,
+            53.89711000891905
+          ],
+          "orchard_precision": [
+            17.37189857964309,
+            25.68301152772142
+          ],
+          "orchard_f1": [
+            24.958339758091263,
+            34.08954811717064
+          ],
+          "wheat_recall": [
+            97.96675719101678,
+            98.59242155677146
+          ],
+          "macro_f1": [
+            61.559218768061314,
+            70.34046692525052
+          ]
+        }
+      },
+      "clearmask/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.63927372298464,
+          "orchard_recall": 48.731884057971016,
+          "orchard_precision": 21.231254932912393,
+          "orchard_f1": 29.576690489279827,
+          "wheat_recall": 98.29502028337939,
+          "macro_recall": 64.26470068865515,
+          "macro_f1": 62.068974310320016
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.63927372298464,
+          "orchard_recall": 48.731884057971016,
+          "orchard_precision": 21.231254932912393,
+          "orchard_f1": 29.576690489279827,
+          "wheat_recall": 98.29502028337939,
+          "macro_recall": 64.26470068865515,
+          "macro_f1": 62.068974310320016
+        },
+        "ci95": {
+          "accuracy": [
+            81.79608809066136,
+            83.44913793590145
+          ],
+          "orchard_recall": [
+            43.30609706102716,
+            54.18308695497672
+          ],
+          "orchard_precision": [
+            17.516795089550794,
+            25.55126438501241
+          ],
+          "orchard_f1": [
+            25.18361325781882,
+            34.24743994229214
+          ],
+          "wheat_recall": [
+            97.97114761614792,
+            98.57937550446896
+          ],
+          "macro_f1": [
+            61.59263739827555,
+            70.33870209231932
+          ]
+        }
+      },
+      "clearmask/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.64253349414871,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.03174603174603,
+          "orchard_f1": 29.249448123620308,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 64.14626795620869,
+          "macro_f1": 62.01418808967516
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.64253349414871,
+          "orchard_recall": 48.007246376811594,
+          "orchard_precision": 21.03174603174603,
+          "orchard_f1": 29.249448123620308,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 64.14626795620869,
+          "macro_f1": 62.01418808967516
+        },
+        "ci95": {
+          "accuracy": [
+            81.80880515280302,
+            83.45498810497747
+          ],
+          "orchard_recall": [
+            42.6300464110878,
+            53.40733503817894
+          ],
+          "orchard_precision": [
+            17.226396906395543,
+            25.450004055111346
+          ],
+          "orchard_f1": [
+            24.823893228235658,
+            33.95921007928625
+          ],
+          "wheat_recall": [
+            97.91462277210921,
+            98.5362318335288
+          ],
+          "macro_f1": [
+            61.52697022669451,
+            70.26522846111192
+          ]
+        }
+      },
+      "clearmask/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.67024154904325,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 22.139303482587064,
+          "orchard_f1": 30.375426621160408,
+          "wheat_recall": 98.28326180257511,
+          "macro_recall": 64.22886998967903,
+          "macro_f1": 62.15878354372085
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.0,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.67024154904325,
+          "orchard_recall": 48.369565217391305,
+          "orchard_precision": 22.139303482587064,
+          "orchard_f1": 30.375426621160408,
+          "wheat_recall": 98.28326180257511,
+          "macro_recall": 64.22886998967903,
+          "macro_f1": 62.15878354372085
+        },
+        "ci95": {
+          "accuracy": [
+            81.82412977192364,
+            83.49530949517846
+          ],
+          "orchard_recall": [
+            42.93675246484564,
+            53.71747211895911
+          ],
+          "orchard_precision": [
+            18.25133233513346,
+            26.5377058216864
+          ],
+          "orchard_f1": [
+            25.927405334213336,
+            34.96782664961895
+          ],
+          "wheat_recall": [
+            97.97701457995845,
+            98.5647978904901
+          ],
+          "macro_f1": [
+            61.66148497503156,
+            70.44936028074149
+          ]
+        }
+      }
+    },
+    "orchard_first": {
+      "paper/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.9686410014017,
+          "orchard_recall": 76.63043478260869,
+          "orchard_precision": 8.18498452012384,
+          "orchard_f1": 14.79020979020979,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 66.5560595136339,
+          "macro_f1": 60.06479003293295
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.83988004042116,
+          "orchard_recall": 78.44202898550725,
+          "orchard_precision": 7.980095834869148,
+          "orchard_f1": 14.486450317832054,
+          "wheat_recall": 98.20683167734728,
+          "macro_recall": 66.70055097444704,
+          "macro_f1": 60.004660146060985
+        },
+        "ci95": {
+          "accuracy": [
+            79.94428313143499,
+            81.73451050149828
+          ],
+          "orchard_recall": [
+            73.65597579115435,
+            83.23894432773108
+          ],
+          "orchard_precision": [
+            6.824382548725721,
+            9.240459462857496
+          ],
+          "orchard_f1": [
+            12.529035161559715,
+            16.5816404782772
+          ],
+          "wheat_recall": [
+            97.87412173509166,
+            98.499526504149
+          ],
+          "macro_f1": [
+            59.66213713221089,
+            67.84160076710889
+          ]
+        }
+      },
+      "paper/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 81.00775825537048,
+          "orchard_recall": 75.72463768115942,
+          "orchard_precision": 8.283789139912802,
+          "orchard_f1": 14.933904966059306,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 66.48721450263383,
+          "macro_f1": 60.07999139818625
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.91729960556769,
+          "orchard_recall": 76.08695652173914,
+          "orchard_precision": 8.027522935779817,
+          "orchard_f1": 14.522821576763487,
+          "wheat_recall": 98.20683167734728,
+          "macro_recall": 66.48410407567877,
+          "macro_f1": 60.01871135824839
+        },
+        "ci95": {
+          "accuracy": [
+            80.01834884476673,
+            81.81241462923869
+          ],
+          "orchard_recall": [
+            71.40218746237366,
+            81.00360379396159
+          ],
+          "orchard_precision": [
+            6.883299847255666,
+            9.28957045343
+          ],
+          "orchard_f1": [
+            12.60983113384963,
+            16.573413285573174
+          ],
+          "wheat_recall": [
+            97.86482782831784,
+            98.49734951770893
+          ],
+          "macro_f1": [
+            59.68910046232804,
+            67.85703173892038
+          ]
+        }
+      },
+      "paper/seed2": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.95071225999935,
+          "orchard_recall": 77.53623188405797,
+          "orchard_precision": 8.246628131021193,
+          "orchard_f1": 14.907697666318354,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 66.67847507619466,
+          "macro_f1": 60.076182712880545
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.85862372461453,
+          "orchard_recall": 78.07971014492753,
+          "orchard_precision": 7.996289424860853,
+          "orchard_f1": 14.506900033658699,
+          "wheat_recall": 98.21271091774942,
+          "macro_recall": 66.69669413816567,
+          "macro_f1": 60.01794617482322
+        },
+        "ci95": {
+          "accuracy": [
+            79.97553864785189,
+            81.75861783160433
+          ],
+          "orchard_recall": [
+            73.3431701304636,
+            82.87533608603802
+          ],
+          "orchard_precision": [
+            6.865158959448932,
+            9.213841314730212
+          ],
+          "orchard_f1": [
+            12.606911438402419,
+            16.537017238413977
+          ],
+          "wheat_recall": [
+            97.87805325990695,
+            98.50866288820237
+          ],
+          "macro_f1": [
+            59.677918811129814,
+            67.84530705617908
+          ]
+        }
+      },
+      "mow_loose/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.96538123023764,
+          "orchard_recall": 76.9927536231884,
+          "orchard_precision": 8.212560386473431,
+          "orchard_f1": 14.841976602060413,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 66.63128016359897,
+          "macro_f1": 60.07364102539413
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.85943866740554,
+          "orchard_recall": 76.44927536231883,
+          "orchard_precision": 7.714808043875686,
+          "orchard_f1": 14.015277316506145,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 66.5011122218423,
+          "macro_f1": 59.97564987320521
+        },
+        "ci95": {
+          "accuracy": [
+            79.93732112988815,
+            81.77087885890036
+          ],
+          "orchard_recall": [
+            71.51469310943834,
+            81.75634681583477
+          ],
+          "orchard_precision": [
+            6.612838996050048,
+            8.883285548025453
+          ],
+          "orchard_f1": [
+            12.128350713839128,
+            15.965809863972256
+          ],
+          "wheat_recall": [
+            97.9021676234963,
+            98.53758593084814
+          ],
+          "macro_f1": [
+            59.640889307846564,
+            67.80816258490498
+          ]
+        }
+      },
+      "mow_loose/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.96538123023764,
+          "orchard_recall": 76.44927536231883,
+          "orchard_precision": 8.187815289095848,
+          "orchard_f1": 14.791447599018579,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 66.52636710710937,
+          "macro_f1": 60.072810400229905
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.85373406786843,
+          "orchard_recall": 76.63043478260869,
+          "orchard_precision": 7.906542056074767,
+          "orchard_f1": 14.334124025753983,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 66.50940949610201,
+          "macro_f1": 59.991524300826526
+        },
+        "ci95": {
+          "accuracy": [
+            79.95277979175724,
+            81.7718662757417
+          ],
+          "orchard_recall": [
+            71.72275125132401,
+            81.97904719601695
+          ],
+          "orchard_precision": [
+            6.790110250776511,
+            9.094762997643443
+          ],
+          "orchard_f1": [
+            12.440103231152712,
+            16.280202675089242
+          ],
+          "wheat_recall": [
+            97.9198622228518,
+            98.53052117736355
+          ],
+          "macro_f1": [
+            59.65499614785714,
+            67.826108023117
+          ]
+        }
+      },
+      "mow_loose/seed2": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 2.0,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 80.69237539524725,
+          "orchard_recall": 79.8913043478261,
+          "orchard_precision": 7.301324503311259,
+          "orchard_f1": 13.37985436893204,
+          "wheat_recall": 98.18331471573872,
+          "macro_recall": 66.79315618616187,
+          "macro_f1": 59.90407554228341
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.8618834957786,
+          "orchard_recall": 78.26086956521739,
+          "orchard_precision": 7.67863490934945,
+          "orchard_f1": 13.985108449336355,
+          "wheat_recall": 98.21859015815157,
+          "macro_recall": 66.69698697634928,
+          "macro_f1": 59.98913241752955
+        },
+        "ci95": {
+          "accuracy": [
+            79.9801182031495,
+            81.75141368835634
+          ],
+          "orchard_recall": [
+            73.43726229716025,
+            83.03202167787471
+          ],
+          "orchard_precision": [
+            6.589727457662724,
+            8.870492101104071
+          ],
+          "orchard_f1": [
+            12.133583443705676,
+            15.930244948603812
+          ],
+          "wheat_recall": [
+            97.88597876865789,
+            98.51743463474341
+          ],
+          "macro_f1": [
+            59.66239824494137,
+            67.80234972678164
+          ]
+        }
+      },
+      "mow_strict/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.88959155067315,
+          "orchard_recall": 76.08695652173914,
+          "orchard_precision": 7.941009642654566,
+          "orchard_f1": 14.38109912686184,
+          "wheat_recall": 98.28914104297725,
+          "macro_recall": 66.4680579692473,
+          "macro_f1": 60.006711099792454
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.87573752322587,
+          "orchard_recall": 76.26811594202898,
+          "orchard_precision": 7.796296296296296,
+          "orchard_f1": 14.146505376344084,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 66.48872338968904,
+          "macro_f1": 59.987330280942
+        },
+        "ci95": {
+          "accuracy": [
+            79.97732644942833,
+            81.78079550082283
+          ],
+          "orchard_recall": [
+            71.11054421768708,
+            81.7453658144719
+          ],
+          "orchard_precision": [
+            6.653468911045434,
+            8.998880903831234
+          ],
+          "orchard_f1": [
+            12.221806673124862,
+            16.12311679668297
+          ],
+          "wheat_recall": [
+            97.9468001995674,
+            98.55358123482212
+          ],
+          "macro_f1": [
+            59.65599678676559,
+            67.81546106291232
+          ]
+        }
+      },
+      "mow_strict/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.99064445675914,
+          "orchard_recall": 75.36231884057972,
+          "orchard_precision": 8.051093477840139,
+          "orchard_f1": 14.547997901731073,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 66.42037792910212,
+          "macro_f1": 60.061388607170166
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.87981223718096,
+          "orchard_recall": 75.72463768115942,
+          "orchard_precision": 7.842401500938085,
+          "orchard_f1": 14.212852771166268,
+          "wheat_recall": 98.21859015815157,
+          "macro_recall": 66.41025346767803,
+          "macro_f1": 59.984623757873436
+        },
+        "ci95": {
+          "accuracy": [
+            80.00699727634411,
+            81.77383097499823
+          ],
+          "orchard_recall": [
+            71.17955351386203,
+            80.59974229155264
+          ],
+          "orchard_precision": [
+            6.726047584039698,
+            9.070508605261663
+          ],
+          "orchard_f1": [
+            12.340426230541707,
+            16.20062903341973
+          ],
+          "wheat_recall": [
+            97.88405836729109,
+            98.50663038850686
+          ],
+          "macro_f1": [
+            59.65010178796675,
+            67.8207570540586
+          ]
+        }
+      },
+      "mow_strict/seed2": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 81.02976171072791,
+          "orchard_recall": 76.08695652173914,
+          "orchard_precision": 8.243375858684985,
+          "orchard_f1": 14.875154949530724,
+          "wheat_recall": 98.20095243694514,
+          "macro_recall": 66.55108767579014,
+          "macro_f1": 60.08998506324489
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.82521107018287,
+          "orchard_recall": 77.89855072463769,
+          "orchard_precision": 7.685433422698838,
+          "orchard_f1": 13.990564503009598,
+          "wheat_recall": 98.21271091774942,
+          "macro_recall": 66.63893041989361,
+          "macro_f1": 59.977060000398595
+        },
+        "ci95": {
+          "accuracy": [
+            79.92434102895072,
+            81.71672436881788
+          ],
+          "orchard_recall": [
+            73.09779506208078,
+            82.85267857142857
+          ],
+          "orchard_precision": [
+            6.611693419449484,
+            8.829027891962513
+          ],
+          "orchard_f1": [
+            12.18684902118326,
+            15.885667875672558
+          ],
+          "wheat_recall": [
+            97.8780379680863,
+            98.52145389523355
+          ],
+          "macro_f1": [
+            59.66047691131602,
+            67.80168328223272
+          ]
+        }
+      },
+      "late15/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 81.00531342699742,
+          "orchard_recall": 76.08695652173914,
+          "orchard_precision": 8.292201382033564,
+          "orchard_f1": 14.954602100765532,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 66.52794087752964,
+          "macro_f1": 60.08066524162709
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.89529615021026,
+          "orchard_recall": 76.26811594202898,
+          "orchard_precision": 7.937405731523378,
+          "orchard_f1": 14.378415300546449,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 66.48882284819302,
+          "macro_f1": 59.99592049006877
+        },
+        "ci95": {
+          "accuracy": [
+            80.01105624503501,
+            81.77490029139072
+          ],
+          "orchard_recall": [
+            71.48077662437524,
+            81.25079047217538
+          ],
+          "orchard_precision": [
+            6.813460914619854,
+            9.167599124847372
+          ],
+          "orchard_f1": [
+            12.476900567965744,
+            16.355063292118537
+          ],
+          "wheat_recall": [
+            97.92766418726424,
+            98.52683614938577
+          ],
+          "macro_f1": [
+            59.66525880082464,
+            67.82389755956912
+          ]
+        }
+      },
+      "late15/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.92870880464191,
+          "orchard_recall": 76.63043478260869,
+          "orchard_precision": 8.075601374570446,
+          "orchard_f1": 14.61139896373057,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 66.50644576397605,
+          "macro_f1": 60.02663504516291
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.82684095576491,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 7.8162181951308805,
+          "orchard_f1": 14.197838736492105,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 66.5397813451224,
+          "macro_f1": 59.967135756890485
+        },
+        "ci95": {
+          "accuracy": [
+            79.93544149807505,
+            81.72541387863546
+          ],
+          "orchard_recall": [
+            72.83945277457389,
+            82.33017799352751
+          ],
+          "orchard_precision": [
+            6.72131242701396,
+            9.034941332678883
+          ],
+          "orchard_f1": [
+            12.341428619941071,
+            16.162255991320315
+          ],
+          "wheat_recall": [
+            97.90358078808265,
+            98.51560408965021
+          ],
+          "macro_f1": [
+            59.627269227468815,
+            67.80960293572944
+          ]
+        }
+      },
+      "late15/seed2": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 81.04606056654823,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 8.357799960853395,
+          "orchard_f1": 15.08567390920332,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 66.68466929582766,
+          "macro_f1": 60.12679629143568
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.83825015483913,
+          "orchard_recall": 78.26086956521739,
+          "orchard_precision": 7.810522509491954,
+          "orchard_f1": 14.203518000986357,
+          "wheat_recall": 98.23622787935798,
+          "macro_recall": 66.67194593263567,
+          "macro_f1": 59.99841460868848
+        },
+        "ci95": {
+          "accuracy": [
+            79.95455386739602,
+            81.72125592122461
+          ],
+          "orchard_recall": [
+            73.73258624478137,
+            83.00612541528238
+          ],
+          "orchard_precision": [
+            6.694703659218001,
+            9.03464385099579
+          ],
+          "orchard_f1": [
+            12.295597783992998,
+            16.224818472128913
+          ],
+          "wheat_recall": [
+            97.90802433421882,
+            98.5281589610834
+          ],
+          "macro_f1": [
+            59.664205894395884,
+            67.8312168588547
+          ]
+        }
+      },
+      "early15/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.93604328976106,
+          "orchard_recall": 76.63043478260869,
+          "orchard_precision": 8.250438853130486,
+          "orchard_f1": 14.896988906497624,
+          "wheat_recall": 98.25386560056441,
+          "macro_recall": 66.57422279787286,
+          "macro_f1": 60.05124084755475
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.82032141343677,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 7.873870551355338,
+          "orchard_f1": 14.292887029288703,
+          "wheat_recall": 98.25386560056441,
+          "macro_recall": 66.58297136107582,
+          "macro_f1": 59.97609611417324
+        },
+        "ci95": {
+          "accuracy": [
+            79.90770258233677,
+            81.73092140466629
+          ],
+          "orchard_recall": [
+            72.6061945160719,
+            82.39508724703168
+          ],
+          "orchard_precision": [
+            6.730194005601882,
+            9.108090111454764
+          ],
+          "orchard_f1": [
+            12.365912644257115,
+            16.29995529409275
+          ],
+          "wheat_recall": [
+            97.92666340916392,
+            98.53978772129773
+          ],
+          "macro_f1": [
+            59.63951000309981,
+            67.81003761916
+          ]
+        }
+      },
+      "early15/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.92055937673176,
+          "orchard_recall": 76.63043478260869,
+          "orchard_precision": 8.204034134988362,
+          "orchard_f1": 14.821303433777153,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 66.53905658009963,
+          "macro_f1": 60.0379953186132
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.79016853016918,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 7.923547968083132,
+          "orchard_f1": 14.374684396566234,
+          "wheat_recall": 98.22446939855371,
+          "macro_recall": 66.54266079849309,
+          "macro_f1": 59.95675949262297
+        },
+        "ci95": {
+          "accuracy": [
+            79.89271118702409,
+            81.70044884027055
+          ],
+          "orchard_recall": [
+            72.35184373164336,
+            82.5006067961165
+          ],
+          "orchard_precision": [
+            6.816796030748961,
+            9.104757934111715
+          ],
+          "orchard_f1": [
+            12.512574516781022,
+            16.309082005192
+          ],
+          "wheat_recall": [
+            97.87847697218423,
+            98.52142076966962
+          ],
+          "macro_f1": [
+            59.63732734535533,
+            67.7743638723097
+          ]
+        }
+      },
+      "early15/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.9996088274603,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 8.238471927455143,
+          "orchard_f1": 14.891020052310378,
+          "wheat_recall": 98.30677876418366,
+          "macro_recall": 66.64924900232725,
+          "macro_f1": 60.109580426817956
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.81054209994458,
+          "orchard_recall": 78.62318840579711,
+          "orchard_precision": 7.807159561072136,
+          "orchard_f1": 14.203894616265753,
+          "wheat_recall": 98.23622787935798,
+          "macro_recall": 66.70092938412925,
+          "macro_f1": 59.9937356291893
+        },
+        "ci95": {
+          "accuracy": [
+            79.89704957314608,
+            81.72921383193422
+          ],
+          "orchard_recall": [
+            73.96970137495076,
+            83.42137746641575
+          ],
+          "orchard_precision": [
+            6.685119360705321,
+            9.021067264652999
+          ],
+          "orchard_f1": [
+            12.29497622374037,
+            16.222508326928004
+          ],
+          "wheat_recall": [
+            97.8991564738808,
+            98.5427034019025
+          ],
+          "macro_f1": [
+            59.64801828284529,
+            67.81975054894465
+          ]
+        }
+      },
+      "clearmask/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.98901457117711,
+          "orchard_recall": 77.35507246376811,
+          "orchard_precision": 8.325209592513161,
+          "orchard_f1": 15.032564689315262,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 66.6948488275829,
+          "macro_f1": 60.1085886884613
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.85862372461453,
+          "orchard_recall": 77.53623188405797,
+          "orchard_precision": 7.928862541682105,
+          "orchard_f1": 14.38655462184874,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 66.64857241103412,
+          "macro_f1": 60.01868576530259
+        },
+        "ci95": {
+          "accuracy": [
+            79.93934612748592,
+            81.75938105922842
+          ],
+          "orchard_recall": [
+            72.7447126693894,
+            82.43583813583687
+          ],
+          "orchard_precision": [
+            6.810128414427625,
+            9.124491428668605
+          ],
+          "orchard_f1": [
+            12.481763067694853,
+            16.377305187833617
+          ],
+          "wheat_recall": [
+            97.93274262210512,
+            98.54992436871157
+          ],
+          "macro_f1": [
+            59.6783513189396,
+            67.85806314520377
+          ]
+        }
+      },
+      "clearmask/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.89529615021026,
+          "orchard_recall": 75.54347826086956,
+          "orchard_precision": 7.932280768499143,
+          "orchard_f1": 14.357032191427093,
+          "wheat_recall": 98.23034863895585,
+          "macro_recall": 66.38857053293799,
+          "macro_f1": 59.99459808072793
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.86677315252469,
+          "orchard_recall": 75.36231884057972,
+          "orchard_precision": 7.696577243293247,
+          "orchard_f1": 13.966761792848747,
+          "wheat_recall": 98.21859015815157,
+          "macro_recall": 66.37282792804827,
+          "macro_f1": 59.963900759986274
+        },
+        "ci95": {
+          "accuracy": [
+            79.97084097607856,
+            81.7714116702913
+          ],
+          "orchard_recall": [
+            70.42235245382328,
+            80.69913846562721
+          ],
+          "orchard_precision": [
+            6.581939232997654,
+            8.894044446348689
+          ],
+          "orchard_f1": [
+            12.088765871521906,
+            15.944760199869032
+          ],
+          "wheat_recall": [
+            97.88720651338359,
+            98.50704445619124
+          ],
+          "macro_f1": [
+            59.62418762360102,
+            67.79712320792912
+          ]
+        }
+      },
+      "clearmask/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 1.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 80.9376731753431,
+          "orchard_recall": 76.44927536231883,
+          "orchard_precision": 8.082742769584371,
+          "orchard_f1": 14.619781742594839,
+          "wheat_recall": 98.28326180257511,
+          "macro_recall": 66.54033801098707,
+          "macro_f1": 60.06337173266917
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 2.0,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 1.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 80.86514326694267,
+          "orchard_recall": 77.17391304347827,
+          "orchard_precision": 7.955182072829131,
+          "orchard_f1": 14.423565261554087,
+          "wheat_recall": 98.23622787935798,
+          "macro_recall": 66.58332339981055,
+          "macro_f1": 60.01905937550376
+        },
+        "ci95": {
+          "accuracy": [
+            79.97173137904599,
+            81.79242032751571
+          ],
+          "orchard_recall": [
+            72.48315644347329,
+            82.25269734669162
+          ],
+          "orchard_precision": [
+            6.805328642393962,
+            9.21784548276684
+          ],
+          "orchard_f1": [
+            12.492624445855238,
+            16.506105858138252
+          ],
+          "wheat_recall": [
+            97.91038468999913,
+            98.5273795547978
+          ],
+          "macro_f1": [
+            59.68438407804066,
+            67.85511492748633
+          ]
+        }
+      }
+    },
+    "closest_stretch": {
+      "paper/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.08022296834763,
+          "orchard_recall": 62.5,
+          "orchard_precision": 12.926189584113901,
+          "orchard_f1": 21.421918658801616,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 65.54257350924702,
+          "macro_f1": 61.00637091686385
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.14215862046484,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.126959247648903,
+          "orchard_f1": 21.585051546391753,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 65.36170040307859,
+          "macro_f1": 61.050271110408225
+        },
+        "ci95": {
+          "accuracy": [
+            81.29644212885593,
+            82.97403862453315
+          ],
+          "orchard_recall": [
+            55.75193526336209,
+            65.57764233703621
+          ],
+          "orchard_precision": [
+            11.023863355487315,
+            15.437026217951809
+          ],
+          "orchard_f1": [
+            18.47434568775969,
+            24.70800045849584
+          ],
+          "wheat_recall": [
+            97.92065957434474,
+            98.5197861204559
+          ],
+          "macro_f1": [
+            60.65841271499923,
+            69.05636731753509
+          ]
+        }
+      },
+      "paper/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.08103791113864,
+          "orchard_recall": 62.68115942028986,
+          "orchard_precision": 13.111026904130352,
+          "orchard_f1": 21.685991852083987,
+          "wheat_recall": 98.28326180257511,
+          "macro_recall": 65.54402838376792,
+          "macro_f1": 61.034514985751485
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.14297356325586,
+          "orchard_recall": 61.41304347826087,
+          "orchard_precision": 13.652839307289568,
+          "orchard_f1": 22.339373970345964,
+          "wheat_recall": 98.28914104297725,
+          "macro_recall": 65.40979896611643,
+          "macro_f1": 61.12089403060582
+        },
+        "ci95": {
+          "accuracy": [
+            81.30717537067065,
+            82.9861976033535
+          ],
+          "orchard_recall": [
+            56.513214117848136,
+            66.26991643080389
+          ],
+          "orchard_precision": [
+            11.449983556905636,
+            16.098940634385155
+          ],
+          "orchard_f1": [
+            19.15606951440766,
+            25.664413220219156
+          ],
+          "wheat_recall": [
+            97.96485520955774,
+            98.56382158133694
+          ],
+          "macro_f1": [
+            60.715644323210604,
+            69.16476334255525
+          ]
+        }
+      },
+      "paper/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.21142875770121,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 13.858921161825727,
+          "orchard_f1": 22.55232950708981,
+          "wheat_recall": 98.31853724498795,
+          "macro_recall": 65.35562557151489,
+          "macro_f1": 61.191556604599064
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.15193793395703,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.529886914378029,
+          "orchard_f1": 22.126816380449142,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 65.35027129918518,
+          "macro_f1": 61.11578914159772
+        },
+        "ci95": {
+          "accuracy": [
+            81.29185495693349,
+            82.99517362732391
+          ],
+          "orchard_recall": [
+            55.57683121019109,
+            65.65365249032332
+          ],
+          "orchard_precision": [
+            11.308063133124367,
+            15.935827397571803
+          ],
+          "orchard_f1": [
+            18.90675254054551,
+            25.41161082527273
+          ],
+          "wheat_recall": [
+            97.98680347837993,
+            98.57722539993925
+          ],
+          "macro_f1": [
+            60.71010951098139,
+            69.15344223367353
+          ]
+        }
+      },
+      "mow_loose/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.20898392932816,
+          "orchard_recall": 61.23188405797102,
+          "orchard_precision": 13.784665579119087,
+          "orchard_f1": 22.503328894806927,
+          "wheat_recall": 98.32441648539009,
+          "macro_recall": 65.43514614462573,
+          "macro_f1": 61.17166932836942
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.20898392932816,
+          "orchard_recall": 61.23188405797102,
+          "orchard_precision": 13.784665579119087,
+          "orchard_f1": 22.503328894806927,
+          "wheat_recall": 98.32441648539009,
+          "macro_recall": 65.43514614462573,
+          "macro_f1": 61.17166932836942
+        },
+        "ci95": {
+          "accuracy": [
+            81.34977493563345,
+            83.06454093063029
+          ],
+          "orchard_recall": [
+            55.99933628318585,
+            66.40531153522313
+          ],
+          "orchard_precision": [
+            11.518174478552714,
+            16.190333760885967
+          ],
+          "orchard_f1": [
+            19.310403405431117,
+            25.744892292879907
+          ],
+          "wheat_recall": [
+            98.00909699750335,
+            98.60719160235678
+          ],
+          "macro_f1": [
+            60.76853091315149,
+            69.21807785005446
+          ]
+        }
+      },
+      "mow_loose/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.17964598885158,
+          "orchard_recall": 60.14492753623188,
+          "orchard_precision": 13.862212943632567,
+          "orchard_f1": 22.531387852052934,
+          "wheat_recall": 98.31265800458581,
+          "macro_recall": 65.28767463086211,
+          "macro_f1": 61.16508299267961
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.06881376927339,
+          "orchard_recall": 61.23188405797102,
+          "orchard_precision": 13.228962818003914,
+          "orchard_f1": 21.75732217573222,
+          "wheat_recall": 98.30677876418366,
+          "macro_recall": 65.36721555316034,
+          "macro_f1": 61.03690178363036
+        },
+        "ci95": {
+          "accuracy": [
+            81.21994558403613,
+            82.90862147436184
+          ],
+          "orchard_recall": [
+            56.14949807674267,
+            66.27176245936306
+          ],
+          "orchard_precision": [
+            11.091465569237409,
+            15.591446985461474
+          ],
+          "orchard_f1": [
+            18.648744978022943,
+            24.961372099471593
+          ],
+          "wheat_recall": [
+            97.99045708334339,
+            98.5800570296514
+          ],
+          "macro_f1": [
+            60.6349819586533,
+            69.07231037009565
+          ]
+        }
+      },
+      "mow_loose/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.31492649216025,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.786008230452676,
+          "orchard_f1": 22.46814218645205,
+          "wheat_recall": 98.33029572579223,
+          "macro_recall": 65.42009911355655,
+          "macro_f1": 61.22476077815012
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.25054601166998,
+          "orchard_recall": 61.23188405797102,
+          "orchard_precision": 13.466135458167331,
+          "orchard_f1": 22.07707380796865,
+          "wheat_recall": 98.24210711976012,
+          "macro_recall": 65.45160305702022,
+          "macro_f1": 61.14388179999414
+        },
+        "ci95": {
+          "accuracy": [
+            81.3989600043618,
+            83.08033031055568
+          ],
+          "orchard_recall": [
+            56.260579938834574,
+            66.28605174353204
+          ],
+          "orchard_precision": [
+            11.240102947423603,
+            15.907555901407802
+          ],
+          "orchard_f1": [
+            18.865234306238992,
+            25.344018926921056
+          ],
+          "wheat_recall": [
+            97.90370784943805,
+            98.53401362496497
+          ],
+          "macro_f1": [
+            60.7385928437371,
+            69.2090960625741
+          ]
+        }
+      },
+      "mow_strict/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.14704827721094,
+          "orchard_recall": 60.86956521739131,
+          "orchard_precision": 13.776137761377614,
+          "orchard_f1": 22.46740220661986,
+          "wheat_recall": 98.32441648539009,
+          "macro_recall": 65.3748575984585,
+          "macro_f1": 61.14688870313244
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.17638621768752,
+          "orchard_recall": 59.96376811594203,
+          "orchard_precision": 13.797415589829095,
+          "orchard_f1": 22.43307353439512,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 65.2982571335519,
+          "macro_f1": 61.16132028152814
+        },
+        "ci95": {
+          "accuracy": [
+            81.32465186651808,
+            83.02192969074315
+          ],
+          "orchard_recall": [
+            54.65234824894425,
+            65.01905052496518
+          ],
+          "orchard_precision": [
+            11.471498362532374,
+            16.349315338519762
+          ],
+          "orchard_f1": [
+            19.11117293180791,
+            25.774822253250527
+          ],
+          "wheat_recall": [
+            97.96952816184434,
+            98.59165075385302
+          ],
+          "macro_f1": [
+            60.7405942512341,
+            69.21148747991572
+          ]
+        }
+      },
+      "mow_strict/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.04110571437884,
+          "orchard_recall": 61.95652173913043,
+          "orchard_precision": 12.666666666666668,
+          "orchard_f1": 21.033210332103323,
+          "wheat_recall": 98.29502028337939,
+          "macro_recall": 65.4382894400452,
+          "macro_f1": 60.95045304506102
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.08022296834763,
+          "orchard_recall": 61.77536231884058,
+          "orchard_precision": 12.911775842483909,
+          "orchard_f1": 21.35922330097087,
+          "wheat_recall": 98.30677876418366,
+          "macro_recall": 65.4310697705609,
+          "macro_f1": 60.99896195245882
+        },
+        "ci95": {
+          "accuracy": [
+            81.2385698784866,
+            82.90764421064176
+          ],
+          "orchard_recall": [
+            56.715983190841904,
+            66.86093819475322
+          ],
+          "orchard_precision": [
+            10.801994585968325,
+            15.263762465213356
+          ],
+          "orchard_f1": [
+            18.249334506822304,
+            24.615358915312907
+          ],
+          "wheat_recall": [
+            97.98093504967692,
+            98.58713123208149
+          ],
+          "macro_f1": [
+            60.59791897459985,
+            69.0149287680598
+          ]
+        }
+      },
+      "mow_strict/seed2": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.11119079440623,
+          "orchard_recall": 63.22463768115942,
+          "orchard_precision": 13.11044327573253,
+          "orchard_f1": 21.717485998755443,
+          "wheat_recall": 98.23622787935798,
+          "macro_recall": 65.62836514476326,
+          "macro_f1": 61.05219475642798
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.13156436418163,
+          "orchard_recall": 62.31884057971014,
+          "orchard_precision": 13.114754098360656,
+          "orchard_f1": 21.669291338582678,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 65.53310419996512,
+          "macro_f1": 61.05910036059642
+        },
+        "ci95": {
+          "accuracy": [
+            81.25639841705184,
+            82.97872549566203
+          ],
+          "orchard_recall": [
+            57.46872484052765,
+            67.0039100684262
+          ],
+          "orchard_precision": [
+            10.995352110404014,
+            15.449777346880863
+          ],
+          "orchard_f1": [
+            18.56406993419188,
+            24.829789612168213
+          ],
+          "wheat_recall": [
+            97.90717800822924,
+            98.54302531303391
+          ],
+          "macro_f1": [
+            60.66514993234037,
+            69.09010569008514
+          ]
+        }
+      },
+      "late15/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.2611402679532,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 14.559721011333915,
+          "orchard_f1": 23.471539002108223,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 65.375314114622,
+          "macro_f1": 61.29250834389863
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.23506209864068,
+          "orchard_recall": 60.86956521739131,
+          "orchard_precision": 14.507772020725387,
+          "orchard_f1": 23.430962343096233,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 65.39445235420625,
+          "macro_f1": 61.27668334240632
+        },
+        "ci95": {
+          "accuracy": [
+            81.38530063299844,
+            83.06108262621271
+          ],
+          "orchard_recall": [
+            55.83391669055415,
+            66.04103530597936
+          ],
+          "orchard_precision": [
+            12.119681780790785,
+            17.09663458339278
+          ],
+          "orchard_f1": [
+            20.025917936008373,
+            26.998022689255222
+          ],
+          "wheat_recall": [
+            97.93571116984624,
+            98.55027141328716
+          ],
+          "macro_f1": [
+            60.8587168753586,
+            69.35624969272708
+          ]
+        }
+      },
+      "late15/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.20816898653715,
+          "orchard_recall": 60.14492753623188,
+          "orchard_precision": 14.29801894918174,
+          "orchard_f1": 23.103688239387612,
+          "wheat_recall": 98.23622787935798,
+          "macro_recall": 65.29707427750921,
+          "macro_f1": 61.220562051067496
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.15193793395703,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.723883654240066,
+          "orchard_f1": 22.38556632141664,
+          "wheat_recall": 98.26562408136868,
+          "macro_recall": 65.3304743523265,
+          "macro_f1": 61.12547256975144
+        },
+        "ci95": {
+          "accuracy": [
+            81.2954091149297,
+            82.98929403909796
+          ],
+          "orchard_recall": [
+            55.57893649412788,
+            65.40377967429174
+          ],
+          "orchard_precision": [
+            11.476634638525175,
+            16.24153862916815
+          ],
+          "orchard_f1": [
+            19.148099234692545,
+            25.724147154079176
+          ],
+          "wheat_recall": [
+            97.94092689535185,
+            98.54524530176391
+          ],
+          "macro_f1": [
+            60.71283925985869,
+            69.17091100666346
+          ]
+        }
+      },
+      "late15/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.21061381491019,
+          "orchard_recall": 61.050724637681164,
+          "orchard_precision": 14.082741328875889,
+          "orchard_f1": 22.886247877758915,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 65.40114743868675,
+          "macro_f1": 61.22006022872435
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.24973106887896,
+          "orchard_recall": 60.86956521739131,
+          "orchard_precision": 14.414414414414415,
+          "orchard_f1": 23.30905306971904,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 65.40280803573356,
+          "macro_f1": 61.28166673953076
+        },
+        "ci95": {
+          "accuracy": [
+            81.39604393784916,
+            83.06507645441509
+          ],
+          "orchard_recall": [
+            56.17597292724196,
+            65.66785714285713
+          ],
+          "orchard_precision": [
+            12.071289793836373,
+            16.98414164132418
+          ],
+          "orchard_f1": [
+            19.969899396128906,
+            26.683796324124213
+          ],
+          "wheat_recall": [
+            97.95664151929698,
+            98.56901855722258
+          ],
+          "macro_f1": [
+            60.857241093821315,
+            69.37427363880508
+          ]
+        }
+      },
+      "early15/seed42": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.19024024513479,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 13.876194432904029,
+          "orchard_f1": 22.575194322406215,
+          "wheat_recall": 98.32441648539009,
+          "macro_recall": 65.3590466673503,
+          "macro_f1": 61.18310713591506
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.14704827721094,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.579246047831376,
+          "orchard_f1": 22.192779065915868,
+          "wheat_recall": 98.31265800458581,
+          "macro_recall": 65.3570533031113,
+          "macro_f1": 61.113657318753525
+        },
+        "ci95": {
+          "accuracy": [
+            81.28015039781673,
+            82.9943391407998
+          ],
+          "orchard_recall": [
+            55.36323875432526,
+            65.77637316947765
+          ],
+          "orchard_precision": [
+            11.315959133574228,
+            16.1005633805554
+          ],
+          "orchard_f1": [
+            18.945283566841898,
+            25.673664777084475
+          ],
+          "wheat_recall": [
+            97.99188452936963,
+            98.59595765528833
+          ],
+          "macro_f1": [
+            60.6886924843979,
+            69.17667078361542
+          ]
+        }
+      },
+      "early15/seed1": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.0
+        },
+        "naive": {
+          "accuracy": 82.17231150373244,
+          "orchard_recall": 60.14492753623188,
+          "orchard_precision": 14.273430782459156,
+          "orchard_f1": 23.07157748436414,
+          "wheat_recall": 98.25974484096655,
+          "macro_recall": 65.28100437076559,
+          "macro_f1": 61.199468300896086
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.16823678977735,
+          "orchard_recall": 60.32608695652174,
+          "orchard_precision": 14.170212765957446,
+          "orchard_f1": 22.949689869055824,
+          "wheat_recall": 98.27150332177082,
+          "macro_recall": 65.30186611655533,
+          "macro_f1": 61.193820834228404
+        },
+        "ci95": {
+          "accuracy": [
+            81.30325472524882,
+            83.00083125155021
+          ],
+          "orchard_recall": [
+            55.127976910902156,
+            65.4737005811574
+          ],
+          "orchard_precision": [
+            11.821826531247456,
+            16.79894401169901
+          ],
+          "orchard_f1": [
+            19.650525397016324,
+            26.39810015585185
+          ],
+          "wheat_recall": [
+            97.93939678847781,
+            98.56780186698238
+          ],
+          "macro_f1": [
+            60.767912452398775,
+            69.2663960391329
+          ]
+        }
+      },
+      "early15/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.19920461583597,
+          "orchard_recall": 60.68840579710145,
+          "orchard_precision": 13.993316624895572,
+          "orchard_f1": 22.742701968771218,
+          "wheat_recall": 98.33029572579223,
+          "macro_recall": 65.3629949355565,
+          "macro_f1": 61.208368249813226
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.18209081722463,
+          "orchard_recall": 61.59420289855072,
+          "orchard_precision": 13.877551020408163,
+          "orchard_f1": 22.651565622918053,
+          "wheat_recall": 98.27738256217296,
+          "macro_recall": 65.45954795873921,
+          "macro_f1": 61.18817327438579
+        },
+        "ci95": {
+          "accuracy": [
+            81.32023806972964,
+            83.02664876956027
+          ],
+          "orchard_recall": [
+            56.409774436090224,
+            66.9561418685121
+          ],
+          "orchard_precision": [
+            11.679569115384359,
+            16.327483081728268
+          ],
+          "orchard_f1": [
+            19.430799146697087,
+            25.98584225715037
+          ],
+          "wheat_recall": [
+            97.95012842012822,
+            98.56897929753717
+          ],
+          "macro_f1": [
+            60.77271300741382,
+            69.2493820684218
+          ]
+        }
+      },
+      "clearmask/seed42": {
+        "naive_config": {
+          "blend": "geo_mean",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.07125859764645,
+          "orchard_recall": 62.13768115942029,
+          "orchard_precision": 12.769918093819808,
+          "orchard_f1": 21.18591723285979,
+          "wheat_recall": 98.30089952378152,
+          "macro_recall": 65.51887562700007,
+          "macro_f1": 61.00026463721121
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.07777813997457,
+          "orchard_recall": 60.86956521739131,
+          "orchard_precision": 12.972972972972974,
+          "orchard_f1": 21.38765117759389,
+          "wheat_recall": 98.31265800458581,
+          "macro_recall": 65.37227527630354,
+          "macro_f1": 61.017150458274216
+        },
+        "ci95": {
+          "accuracy": [
+            81.21215446572688,
+            82.92601856037116
+          ],
+          "orchard_recall": [
+            55.59119152046784,
+            66.1373472402884
+          ],
+          "orchard_precision": [
+            10.872275697710334,
+            15.279910750240873
+          ],
+          "orchard_f1": [
+            18.301608622956866,
+            24.565837205831443
+          ],
+          "wheat_recall": [
+            97.9930405701042,
+            98.58917018035987
+          ],
+          "macro_f1": [
+            60.62431022535421,
+            69.05445907004282
+          ]
+        }
+      },
+      "clearmask/seed1": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.17312644652345,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 13.841690841276419,
+          "orchard_f1": 22.529510961214164,
+          "wheat_recall": 98.28326180257511,
+          "macro_recall": 65.31977262864753,
+          "macro_f1": 61.15338482337789
+        },
+        "fold_configs": [
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.0
+          },
+          {
+            "blend": "geo_mean",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.11037585161522,
+          "orchard_recall": 61.050724637681164,
+          "orchard_precision": 13.346534653465348,
+          "orchard_f1": 21.904452388690284,
+          "wheat_recall": 98.24798636016226,
+          "macro_recall": 65.35768146945178,
+          "macro_f1": 61.05654679141329
+        },
+        "ci95": {
+          "accuracy": [
+            81.24517530772405,
+            82.96060875295098
+          ],
+          "orchard_recall": [
+            56.2102218355807,
+            65.76287483702738
+          ],
+          "orchard_precision": [
+            11.237177270117915,
+            15.69597002634186
+          ],
+          "orchard_f1": [
+            18.882231849088587,
+            25.058131807206426
+          ],
+          "wheat_recall": [
+            97.92492047310066,
+            98.53717714931668
+          ],
+          "macro_f1": [
+            60.66540689617224,
+            69.07502145074108
+          ]
+        }
+      },
+      "clearmask/seed2": {
+        "naive_config": {
+          "blend": "arith_xgb0.7",
+          "m": 1.0,
+          "b_orchard": 0.5,
+          "b_meadow": 0.25
+        },
+        "naive": {
+          "accuracy": 82.19350001629886,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 14.09282700421941,
+          "orchard_f1": 22.861054072553046,
+          "wheat_recall": 98.31853724498795,
+          "macro_recall": 65.3626890334785,
+          "macro_f1": 61.22099253257092
+        },
+        "fold_configs": [
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          },
+          {
+            "blend": "arith_xgb0.7",
+            "m": 1.0,
+            "b_orchard": 0.5,
+            "b_meadow": 0.25
+          }
+        ],
+        "cross_fitted": {
+          "accuracy": 82.19350001629886,
+          "orchard_recall": 60.507246376811594,
+          "orchard_precision": 14.09282700421941,
+          "orchard_f1": 22.861054072553046,
+          "wheat_recall": 98.31853724498795,
+          "macro_recall": 65.3626890334785,
+          "macro_f1": 61.22099253257092
+        },
+        "ci95": {
+          "accuracy": [
+            81.31678207533996,
+            83.04774467297241
+          ],
+          "orchard_recall": [
+            55.57618350495114,
+            65.42356348207318
+          ],
+          "orchard_precision": [
+            11.866627528298597,
+            16.57667127909921
+          ],
+          "orchard_f1": [
+            19.64558495471938,
+            26.162407118754633
+          ],
+          "wheat_recall": [
+            98.0134177194543,
+            98.59164254380632
+          ],
+          "macro_f1": [
+            60.806009886394975,
+            69.28084581386838
+          ]
+        }
+      }
+    }
+  }
+}

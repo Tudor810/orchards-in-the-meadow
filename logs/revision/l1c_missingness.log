@@ -1,0 +1,28 @@
+test parcels without L1C: 151 of 122,708; training: 394 of 485,781
+  test classes without L1C : barley 3, wheat 19, rapeseed 8, corn 36, orchards 3, perm_meadow 36, temp_meadow 46
+  train classes without L1C: barley 18, wheat 54, rapeseed 6, corn 69, orchards 3, perm_meadow 98, temp_meadow 146
+
+seed 42 (accuracy-first decode = 0.7 XGB + 0.3 CatBoost, m = 1, no biases)
+  without L1C (151) final meta: acc  84.77% | orchards true 3, predicted 0, TP 0
+  without L1C (151) meta w/o L1C nets: acc  84.11% | orchards true 3, predicted 0, TP 0
+  with L1C (122,557) final meta: acc  82.65% | orchards true 549, predicted 1254, TP 268
+  with L1C (122,557) meta w/o L1C nets: acc  81.98% | orchards true 549, predicted 1770, TP 286
+  without L1C: mean orchard prob, true orchards 0.156, others 0.006
+
+seed 1 (accuracy-first decode = 0.7 XGB + 0.3 CatBoost, m = 1, no biases)
+  without L1C (151) final meta: acc  85.43% | orchards true 3, predicted 0, TP 0
+  without L1C (151) meta w/o L1C nets: acc  86.09% | orchards true 3, predicted 0, TP 0
+  with L1C (122,557) final meta: acc  82.68% | orchards true 549, predicted 1222, TP 266
+  with L1C (122,557) meta w/o L1C nets: acc  81.98% | orchards true 549, predicted 1859, TP 292
+  without L1C: mean orchard prob, true orchards 0.089, others 0.005
+
+seed 2 (accuracy-first decode = 0.7 XGB + 0.3 CatBoost, m = 1, no biases)
+  without L1C (151) final meta: acc  86.09% | orchards true 3, predicted 0, TP 0
+  without L1C (151) meta w/o L1C nets: acc  85.43% | orchards true 3, predicted 0, TP 0
+  with L1C (122,557) final meta: acc  82.68% | orchards true 549, predicted 1235, TP 272
+  with L1C (122,557) meta w/o L1C nets: acc  81.85% | orchards true 549, predicted 2016, TP 309
+  without L1C: mean orchard prob, true orchards 0.168, others 0.007
+
+L2A network alone (3-seed mean logits, argmax):
+  without L1C (151): acc  83.44% | orchards true 3, predicted 0, TP 0
+  with L1C (122,557): acc  82.60% | orchards true 549, predicted 150, TP 90

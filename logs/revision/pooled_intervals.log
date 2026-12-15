@@ -1,0 +1,36 @@
+
+meta-classifier (Table 2)  (2000 block resamples)
+  accuracy           seed 42 82.65 [81.80, 83.46]; seed 1 82.68 [81.86, 83.48]; seed 2 82.69 [81.83, 83.50]
+                     mean 82.67, seed sd 0.02 | mean-of-seeds CI [81.84, 83.47] | pooled seed+block CI [81.84, 83.49] (width 1.66 vs seed-42 1.67)
+  orchard recall     seed 42 48.55 [42.98, 54.12]; seed 1 48.19 [42.75, 53.79]; seed 2 49.28 [44.09, 54.46]
+                     mean 48.67, seed sd 0.55 | mean-of-seeds CI [43.37, 54.07] | pooled seed+block CI [43.40, 54.15] (width 10.75 vs seed-42 11.14)
+  orchard precision  seed 42 21.37 [17.36, 25.92]; seed 1 21.77 [17.82, 26.22]; seed 2 22.02 [18.22, 26.38]
+                     mean 21.72, seed sd 0.33 | mean-of-seeds CI [17.76, 26.12] | pooled seed+block CI [17.80, 26.22] (width 8.42 vs seed-42 8.55)
+
+meta score alone (Table 4)  (2000 block resamples)
+  accuracy           seed 42 82.81 [81.95, 83.64]; seed 1 82.83 [82.01, 83.63]; seed 2 82.85 [81.98, 83.68]
+                     mean 82.83, seed sd 0.02 | mean-of-seeds CI [81.99, 83.63] | pooled seed+block CI [81.98, 83.65] (width 1.68 vs seed-42 1.68)
+  orchard recall     seed 42 36.96 [31.27, 42.73]; seed 1 35.69 [30.05, 41.14]; seed 2 36.23 [30.24, 42.21]
+                     mean 36.29, seed sd 0.64 | mean-of-seeds CI [30.54, 42.02] | pooled seed+block CI [30.49, 42.09] (width 11.60 vs seed-42 11.46)
+  orchard precision  seed 42 34.69 [28.27, 41.70]; seed 1 34.68 [28.18, 42.08]; seed 2 34.90 [28.45, 41.89]
+                     mean 34.76, seed sd 0.12 | mean-of-seeds CI [28.20, 41.87] | pooled seed+block CI [28.25, 41.83] (width 13.57 vs seed-42 13.43)
+
+meta + verifier (Tables 2, 4)  (2000 block resamples)
+  accuracy           seed 42 82.88 [82.03, 83.71]; seed 1 82.90 [82.08, 83.70]; seed 2 82.92 [82.07, 83.74]
+                     mean 82.90, seed sd 0.02 | mean-of-seeds CI [82.06, 83.71] | pooled seed+block CI [82.05, 83.72] (width 1.66 vs seed-42 1.68)
+  orchard recall     seed 42 35.69 [29.76, 41.92]; seed 1 36.05 [29.85, 42.28]; seed 2 37.50 [31.37, 43.67]
+                     mean 36.41, seed sd 0.96 | mean-of-seeds CI [30.36, 42.55] | pooled seed+block CI [30.22, 42.69] (width 12.47 vs seed-42 12.15)
+  orchard precision  seed 42 45.50 [37.85, 53.26]; seed 1 44.62 [36.83, 52.67]; seed 2 46.41 [38.75, 54.80]
+                     mean 45.51, seed sd 0.90 | mean-of-seeds CI [37.88, 53.39] | pooled seed+block CI [37.88, 53.67] (width 15.79 vs seed-42 15.40)
+
+AP meta-classifier (geo_mean, m=1)  (1000 block resamples)
+  AP                 seed 42 35.28 [29.46, 41.42]; seed 1 35.36 [29.53, 41.46]; seed 2 35.28 [29.64, 41.40]
+                     mean 35.31, seed sd 0.05 | mean-of-seeds CI [29.57, 41.44] | pooled seed+block CI [29.56, 41.46] (width 11.90 vs seed-42 11.96)
+
+AP meta score XGB m=1 (Table 4 base)  (1000 block resamples)
+  AP                 seed 42 35.04 [29.26, 41.16]; seed 1 35.10 [29.17, 41.39]; seed 2 34.69 [29.11, 40.94]
+                     mean 34.94, seed sd 0.22 | mean-of-seeds CI [29.22, 41.11] | pooled seed+block CI [29.14, 41.14] (width 11.99 vs seed-42 11.90)
+
+AP meta + verifier  (1000 block resamples)
+  AP                 seed 42 39.33 [33.08, 45.85]; seed 1 38.93 [32.50, 45.47]; seed 2 39.02 [32.71, 45.64]
+                     mean 39.09, seed sd 0.21 | mean-of-seeds CI [32.89, 45.64] | pooled seed+block CI [32.61, 45.71] (width 13.10 vs seed-42 12.77)
